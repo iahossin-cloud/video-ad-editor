@@ -1,0 +1,29 @@
+{
+  "id": "v5",
+  "title": "سولاف",
+  "out_name": "REX_05_سولاف.mp4",
+  "grade": "colorbalance=rs=0.03:gs=0.005:bs=-0.035:rm=0.045:gm=0.01:bm=-0.035:rh=0.03:bh=-0.03,eq=contrast=0.96:saturation=0.9:brightness=0.012:gamma=1.02",
+  "post": "vignette=angle=PI/4.6,noise=c0s=7:c0f=t+u:c1s=3:c1f=t+u:c2s=3:c2f=t+u",
+  "duck_db": -12,
+  "segments": [
+    {"src": "kids_race/kids_race_04.mp4", "in": 5.5, "dur": 1.6, "fade_in": 0.25},
+    {"src": "adults_race/adults_race_03.mp4", "in": 1.5, "dur": 1.6, "speed": 0.8},
+    {"src": "kids_winners/kids_winners_07.mp4", "in": 1.0, "dur": 1.6, "speed": 0.7, "fade_out": 0.2},
+    {"src": "sulaf/sulaf_01.mp4", "in": 0.0, "dur": 3.3, "fade_in": 0.2, "zoom": [1.0, 1.05],
+     "audio": {"speech": true, "gain_db": 3, "hp": 100, "fi": 0.15, "fo": 0.005}},
+    {"src": "sulaf/sulaf_01.mp4", "in": 3.3, "dur": 1.9, "scale": 1.3, "cy": 0.5,
+     "audio": {"speech": true, "gain_db": 3, "hp": 100, "fi": 0.005, "fo": 0.3}},
+    {"src": "sulaf/sulaf_01.mp4", "in": 5.2, "dur": 2.6, "speed": 0.4, "freeze": 0.6, "scale": 1.3, "cy": 0.5},
+    {"src": "sulaf/sulaf_01.mp4", "in": 6.0, "dur": 2.4, "speed": 0.4, "scale": 1.3, "cy": 0.5},
+    {"src": "sulaf/sulaf_01.mp4", "in": 6.96, "dur": 5.0, "speed": 0.4, "freeze": 3.55, "scale": 1.3, "cy": 0.5,
+     "zoom": [1.0, 1.07], "zoom_all": true, "fade_out": 0.8}
+  ],
+  "music": [
+    {"file": "/tmp/claude-0/s/809004609554/scratchpad/music/sulaf_music.mp3", "offset": 0.0, "at": 0, "gain_db": 0, "fade_in": 0.3, "fade_out": 2.2}
+  ],
+  "sfx": [
+    {"t": 3.05, "name": "bank:air_3", "gain_db": -22},
+    {"t": 8.6, "name": "swell_v5", "args": {"len": 1.5, "f": 262}, "gain_db": -22},
+    {"t": 12.0, "name": "boom_v5", "args": {"len": 2.2, "f0": 55, "f1": 30, "decay": 1.6}, "gain_db": -17}
+  ]
+}

@@ -1,0 +1,3 @@
+{ "name": "rex-overlays", "private": true, "type": "module",
+  "scripts": { "render": "remotion render" },
+  "dependencies": { "remotion": "4.0.400", "@remotion/cli": "4.0.400", "react": "19.0.0", "react-dom": "19.0.0", "@fontsource/el-messiri": "5.3.1" } }

@@ -1,0 +1,302 @@
+{
+ "id": "v1",
+ "title": "دورك الجمعة الجاية",
+ "out_name": "REX_01_دورك_الجمعة_الجاية.mp4",
+ "grade": "eq=contrast=1.10:saturation=1.14:gamma=0.98,colorbalance=bs=0.035:bm=0.01:rh=0.02",
+ "segments": [
+  {
+   "src": "pov/pov_03.mp4",
+   "in": 0.0,
+   "dur": 2.349,
+   "zoom": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "src": "pov/pov_01.mp4",
+   "in": 2.6,
+   "dur": 1.393,
+   "speed": 0.8
+  },
+  {
+   "src": "jri_root/jri_root_12.mp4",
+   "in": 1.75,
+   "dur": 1.858,
+   "speed": 0.66,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "zy": 0.4
+  },
+  {
+   "src": "adults_race/adults_race_14.mov",
+   "in": 5.2,
+   "dur": 1.858
+  },
+  {
+   "src": "adults_race/adults_race_11.mp4",
+   "in": 1.0,
+   "dur": 1.393
+  },
+  {
+   "src": "adults_race/adults_race_07.mp4",
+   "in": 1.6,
+   "dur": 0.929
+  },
+  {
+   "src": "adults_race/adults_race_08.mp4",
+   "in": 2.8,
+   "dur": 1.39
+  },
+  {
+   "src": "kids_race/kids_race_03.mp4",
+   "in": 8.9,
+   "dur": 1.4,
+   "speed": 0.5,
+   "freeze": 0.3
+  },
+  {
+   "src": "kids_race/kids_race_01.mp4",
+   "in": 1.8,
+   "dur": 0.93
+  },
+  {
+   "src": "adults_race/adults_race_09.mp4",
+   "in": 2.4,
+   "dur": 2.32,
+   "speed": 0.6
+  },
+  {
+   "src": "kids_winners/kids_winners_14.mp4",
+   "in": 0.25,
+   "dur": 3.715,
+   "zoom": [
+    1.06,
+    1.0
+   ],
+   "vf": "eq=brightness=-0.07:saturation=0.85"
+  },
+  {
+   "src": "kids_winners/kids_winners_13.mp4",
+   "in": 0.2,
+   "dur": 1.855
+  },
+  {
+   "src": "adults_race/adults_race_06.mp4",
+   "in": 2.0,
+   "dur": 5.11,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "src": "kids_winners/kids_winners_11.mp4",
+   "in": 0.05,
+   "dur": 3.25,
+   "speed": 0.95
+  },
+  {
+   "src": "jri_root/jri_root_10.mp4",
+   "in": 6.0,
+   "dur": 3.72,
+   "zoom": [
+    1.0,
+    1.05
+   ]
+  },
+  {
+   "src": "adults_race/adults_race_12.mp4",
+   "in": 0.0,
+   "dur": 6.53,
+   "speed": 0.33,
+   "freeze": 2.35,
+   "zoom": [
+    1.0,
+    1.1
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "rex_music/rex_music_02.mp3",
+   "offset": 14.118,
+   "at": 0,
+   "gain_db": -1,
+   "fade_in": 0.4,
+   "fade_out": 2.2,
+   "env": [
+    [
+     0,
+     -3
+    ],
+    [
+     5.4,
+     -2
+    ],
+    [
+     5.6,
+     0
+    ],
+    [
+     40,
+     0
+    ]
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "name": "heart_a",
+   "args": {
+    "beats": 3,
+    "bpm": 78
+   },
+   "gain_db": -3
+  },
+  {
+   "t": 0.35,
+   "name": "breath_a",
+   "args": {
+    "len": 0.9
+   },
+   "gain_db": -14
+  },
+  {
+   "t": 1.45,
+   "name": "breath_b",
+   "args": {
+    "len": 0.8
+   },
+   "gain_db": -16
+  },
+  {
+   "t": 2.32,
+   "name": "bank:swish_3",
+   "gain_db": -10
+  },
+  {
+   "t": 3.7,
+   "name": "riser_a",
+   "args": {
+    "len": 1.9,
+    "top": 7000
+   },
+   "gain_db": -7
+  },
+  {
+   "t": 4.21,
+   "name": "bank:tick_2",
+   "gain_db": 0
+  },
+  {
+   "t": 4.67,
+   "name": "bank:tick_5",
+   "gain_db": 0
+  },
+  {
+   "t": 5.13,
+   "name": "bank:tick_6",
+   "gain_db": 0
+  },
+  {
+   "t": 5.6,
+   "name": "bank:impact_3",
+   "gain_db": -2
+  },
+  {
+   "t": 5.6,
+   "name": "boom_a",
+   "args": {
+    "len": 1.6
+   },
+   "gain_db": -5
+  },
+  {
+   "t": 11.15,
+   "name": "bank:swish_9",
+   "gain_db": -11
+  },
+  {
+   "t": 12.27,
+   "name": "bank:hit_2",
+   "gain_db": -9
+  },
+  {
+   "t": 13.5,
+   "name": "whoosh_a",
+   "args": {
+    "len": 0.5
+   },
+   "gain_db": -12
+  },
+  {
+   "t": 15.82,
+   "name": "bank:pop_2",
+   "gain_db": -10
+  },
+  {
+   "t": 16.9,
+   "name": "bank:ding_1",
+   "gain_db": -12
+  },
+  {
+   "t": 18.2,
+   "name": "bank:ding_3",
+   "gain_db": -11
+  },
+  {
+   "t": 19.535,
+   "name": "bank:swish_6",
+   "gain_db": -12
+  },
+  {
+   "t": 21.39,
+   "name": "bank:air_1",
+   "gain_db": -12
+  },
+  {
+   "t": 23.95,
+   "name": "bank:clink_2",
+   "gain_db": -14
+  },
+  {
+   "t": 26.5,
+   "name": "bank:paper_2",
+   "gain_db": -16
+  },
+  {
+   "t": 29.75,
+   "name": "bank:hit_5",
+   "gain_db": -10
+  },
+  {
+   "t": 33.2,
+   "name": "riser_b",
+   "args": {
+    "len": 1.95,
+    "top": 9000
+   },
+   "gain_db": -11
+  },
+  {
+   "t": 35.14,
+   "name": "bank:impact_1",
+   "gain_db": -3
+  },
+  {
+   "t": 35.14,
+   "name": "boom_b",
+   "args": {
+    "len": 2.4,
+    "f0": 80,
+    "f1": 30,
+    "decay": 1.8
+   },
+   "gain_db": -6
+  }
+ ]
+}

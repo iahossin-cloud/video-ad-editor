@@ -1,0 +1,217 @@
+{
+ "id": "v3",
+ "title": "اسألهم",
+ "out_name": "REX_03_اسألهم.mp4",
+ "grade": "eq=contrast=1.04:saturation=1.05:gamma=1.0,colorbalance=rh=0.01:bh=-0.01",
+ "duck_db": -16,
+ "segments": [
+  {
+   "src": "interviews/interviews_01.mov",
+   "in": 10.65,
+   "dur": 5.3,
+   "audio": {
+    "speech": true,
+    "hp": 90,
+    "fi": 0.08
+   }
+  },
+  {
+   "src": "adults_winners/adults_winners_13.mp4",
+   "in": 0.0,
+   "dur": 2.5,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "audio": {
+    "src": "interviews/interviews_01.mov",
+    "a_in": 15.95,
+    "speech": true,
+    "hp": 90
+   }
+  },
+  {
+   "src": "interviews/interviews_01.mov",
+   "in": 18.45,
+   "dur": 2.05,
+   "scale": 1.1,
+   "cy": 0.4,
+   "audio": {
+    "speech": true,
+    "hp": 90,
+    "fo": 0.15
+   }
+  },
+  {
+   "src": "adults_winners/adults_winners_06.mp4",
+   "in": 0.2,
+   "dur": 1.5
+  },
+  {
+   "src": "interviews/interviews_08.mp4",
+   "in": 1.9,
+   "dur": 7.3,
+   "audio": {
+    "speech": true,
+    "hp": 90
+   }
+  },
+  {
+   "src": "interviews/interviews_02.mp4",
+   "in": 3.0,
+   "dur": 2.0
+  },
+  {
+   "src": "interviews/interviews_08.mp4",
+   "in": 13.25,
+   "dur": 8.4,
+   "scale": 1.1,
+   "cy": 0.4,
+   "audio": {
+    "speech": true,
+    "hp": 90
+   }
+  },
+  {
+   "src": "interviews/interviews_07.mp4",
+   "in": 0.8,
+   "dur": 2.0
+  },
+  {
+   "src": "interviews/interviews_03.mov",
+   "in": 0.0,
+   "dur": 5.0,
+   "audio": {
+    "speech": true,
+    "hp": 90
+   }
+  },
+  {
+   "src": "interviews/interviews_03.mov",
+   "in": 11.0,
+   "dur": 4.3,
+   "scale": 1.12,
+   "cy": 0.4,
+   "audio": {
+    "speech": true,
+    "hp": 90,
+    "fo": 0.15
+   }
+  },
+  {
+   "src": "interviews/interviews_04.mov",
+   "in": 1.2,
+   "dur": 2.2,
+   "audio": {
+    "speech": true,
+    "hp": 90
+   }
+  },
+  {
+   "src": "interviews/interviews_04.mov",
+   "in": 12.2,
+   "dur": 4.4,
+   "scale": 1.12,
+   "cy": 0.4,
+   "audio": {
+    "speech": true,
+    "hp": 90,
+    "fo": 0.2
+   }
+  },
+  {
+   "dur": 7.0,
+   "gap": 12,
+   "grid": [
+    {
+     "src": "interviews/interviews_05.mov",
+     "in": 9.0,
+     "freeze": 4.0
+    },
+    {
+     "src": "interviews/interviews_06.mov",
+     "in": 2.0,
+     "freeze": 4.0
+    },
+    {
+     "src": "adults_winners/adults_winners_12.mov",
+     "in": 0.0,
+     "speed": 0.66,
+     "freeze": 4.0
+    },
+    {
+     "src": "adults_winners/adults_winners_08.mp4",
+     "in": 0.2,
+     "freeze": 4.0
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "rex_music_entry/rex_music_entry_03.mp3",
+   "offset": 1.5,
+   "at": 0,
+   "gain_db": -6,
+   "fade_in": 0.6,
+   "fade_out": 2.0
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "name": "bank:paper_1",
+   "gain_db": -20
+  },
+  {
+   "t": 7.15,
+   "name": "bank:impact_2",
+   "gain_db": -12
+  },
+  {
+   "t": 9.85,
+   "name": "bank:swish_1",
+   "gain_db": -18
+  },
+  {
+   "t": 11.35,
+   "name": "bank:paper_3",
+   "gain_db": -20
+  },
+  {
+   "t": 18.65,
+   "name": "bank:swish_11",
+   "gain_db": -19
+  },
+  {
+   "t": 29.05,
+   "name": "bank:swish_4",
+   "gain_db": -19
+  },
+  {
+   "t": 46.95,
+   "name": "bank:pop_1",
+   "gain_db": -14
+  },
+  {
+   "t": 47.1,
+   "name": "bank:tick_3",
+   "gain_db": -16
+  },
+  {
+   "t": 47.25,
+   "name": "bank:tick_7",
+   "gain_db": -16
+  },
+  {
+   "t": 47.4,
+   "name": "bank:tick_1",
+   "gain_db": -16
+  },
+  {
+   "t": 49.95,
+   "name": "bank:ding_1",
+   "gain_db": -16
+  }
+ ]
+}

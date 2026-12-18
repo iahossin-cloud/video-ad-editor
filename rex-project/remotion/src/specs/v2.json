@@ -1,0 +1,215 @@
+{
+ "id": "v2",
+ "title": "ما أحد يركض لحاله",
+ "out_name": "REX_02_ما_أحد_يركض_لحاله.mp4",
+ "grade": "colorbalance=rs=0.025:bs=-0.03:rm=0.03:gm=0.005:bm=-0.025:rh=0.02:bh=-0.02,eq=contrast=1.03:saturation=1.06:gamma=1.01",
+ "duck_db": -14,
+ "segments": [
+  {
+   "src": "jri_root/jri_root_03.mp4",
+   "in": 0.5,
+   "dur": 3.0,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "audio": {
+    "gain_db": -7,
+    "fi": 0.3,
+    "fo": 0.3
+   }
+  },
+  {
+   "src": "prep_entry/prep_entry_14.mp4",
+   "in": 0.2,
+   "dur": 2.5,
+   "zoom": [
+    1.04,
+    1.0
+   ]
+  },
+  {
+   "src": "jri_root/jri_root_09.mp4",
+   "in": 0.3,
+   "dur": 4.0,
+   "speed": 0.8
+  },
+  {
+   "src": "stadium_entry/stadium_entry_02.mp4",
+   "in": 9.5,
+   "dur": 4.0
+  },
+  {
+   "src": "kids_race/kids_race_06.mp4",
+   "in": 18.8,
+   "dur": 3.5
+  },
+  {
+   "src": "jri_root/jri_root_04.mp4",
+   "in": 1.0,
+   "dur": 3.0,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "audio": {
+    "gain_db": -9,
+    "fi": 0.3,
+    "fo": 0.3
+   }
+  },
+  {
+   "src": "kids_race/kids_race_02.mp4",
+   "in": 8.4,
+   "dur": 2.5,
+   "speed": 0.8
+  },
+  {
+   "src": "jri_root/jri_root_01.mp4",
+   "in": 1.5,
+   "dur": 2.0
+  },
+  {
+   "src": "jri_root/jri_root_01.mp4",
+   "in": 12.5,
+   "dur": 2.0,
+   "speed": 0.7
+  },
+  {
+   "src": "jri_root/jri_root_01.mp4",
+   "in": 26.0,
+   "dur": 4.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "zy": 0.45,
+   "audio": {
+    "gain_db": 2,
+    "speech": true,
+    "hp": 120,
+    "env": [
+     [
+      0,
+      -60
+     ],
+     [
+      1.1,
+      -60
+     ],
+     [
+      1.35,
+      0
+     ],
+     [
+      3.3,
+      0
+     ],
+     [
+      3.45,
+      -60
+     ]
+    ]
+   }
+  },
+  {
+   "src": "jri_root/jri_root_01.mp4",
+   "in": 32.0,
+   "dur": 2.0,
+   "speed": 0.6
+  },
+  {
+   "src": "kids_winners/kids_winners_10.mp4",
+   "in": 0.3,
+   "dur": 2.5,
+   "speed": 0.7
+  },
+  {
+   "src": "kids_winners/kids_winners_02.mp4",
+   "in": 0.2,
+   "dur": 2.5,
+   "speed": 0.7
+  },
+  {
+   "src": "kids_winners/kids_winners_19.mp4",
+   "in": 0.0,
+   "dur": 2.5,
+   "speed": 0.8
+  },
+  {
+   "src": "jri_root/jri_root_06.mp4",
+   "in": 0.2,
+   "dur": 3.0,
+   "zoom": [
+    1.0,
+    1.05
+   ]
+  },
+  {
+   "src": "ending/ending_01.mov",
+   "in": 0.0,
+   "dur": 7.0,
+   "freeze": 3.5
+  }
+ ],
+ "music": [
+  {
+   "file": "rex_music_entry/rex_music_entry_01.mp3",
+   "offset": 5.877,
+   "at": 0,
+   "gain_db": 0,
+   "fade_in": 1.2,
+   "fade_out": 2.5
+  }
+ ],
+ "sfx": [
+  {
+   "t": 9.3,
+   "name": "bank:air_2",
+   "gain_db": -18
+  },
+  {
+   "t": 22.35,
+   "name": "whoosh_v2a",
+   "args": {
+    "len": 0.7
+   },
+   "gain_db": -18
+  },
+  {
+   "t": 28.9,
+   "name": "swell_v2",
+   "args": {
+    "len": 1.6,
+    "f": 196
+   },
+   "gain_db": -16
+  },
+  {
+   "t": 30.5,
+   "name": "boom_v2",
+   "args": {
+    "len": 2.6,
+    "f0": 60,
+    "f1": 28,
+    "decay": 1.4
+   },
+   "gain_db": -9
+  },
+  {
+   "t": 30.5,
+   "name": "bank:impact_4",
+   "gain_db": -13
+  },
+  {
+   "t": 40.0,
+   "name": "bank:clink_1",
+   "gain_db": -20
+  },
+  {
+   "t": 46.55,
+   "name": "bank:ding_2",
+   "gain_db": -15
+  }
+ ]
+}
