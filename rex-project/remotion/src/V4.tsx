@@ -76,7 +76,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
   const s1 = interpolate(t, [0.1, 0.5], [0, 1], {...clamp, easing: ease});
   const s2 = interpolate(t, [0.9, 1.3], [0, 1], {...clamp, easing: ease});
   const out = interpolate(t, [2.4, 2.6], [0, 1], clamp);
-  return <Center y={1250} style={{opacity: 1 - out}}>
+  return <Center y={560} style={{opacity: 1 - out}}>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 210, color: C.white, textShadow: sh, opacity: s1,
       letterSpacing: interpolate(s1, [0, 1], [40, 0])}}>كل ثانية…</div>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 250, color: C.lime, textShadow: sh, opacity: s2,
@@ -110,7 +110,7 @@ const Stats: React.FC<{t: number}> = ({t}) => {
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 230, color: C.lime, lineHeight: 1.1}}>{toAr(n)}</div>
     <div style={{fontFamily: F, fontWeight: 600, fontSize: 96, color: C.white}}>{label}</div>
   </div>;
-  return <Center y={1900} style={{opacity: o}}>
+  return <Center y={2420} style={{opacity: o}}>
     <div style={{fontFamily: F, fontWeight: 600, fontSize: 110, color: C.white, textShadow: sh, marginBottom: 30}}>خلال عام</div>
     <div style={{display: 'flex', gap: 50, direction: 'rtl'}}>{box(n1, 'سباقات')}{box(n2, 'مشاركة')}</div>
   </Center>;

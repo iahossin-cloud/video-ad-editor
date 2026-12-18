@@ -65,7 +65,7 @@ const Big: React.FC<{t: number; a: number; b: number; l1: string; l2: string; hi
   const o = life(t, a, b, 0.15, 0.2);
   if (o <= 0) return null;
   const s2 = t >= hit ? interpolate(sp(t, hit, {damping: 11, mass: 0.5, stiffness: 260}), [0, 1], [1.6, 1]) : 0;
-  return <Center y={1300} style={{opacity: o}}>
+  return <Center y={2050} style={{opacity: o}}>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, textShadow: '0 8px 30px rgba(0,0,0,0.5)',
       transform: `translateY(${interpolate(t, [a, a + 0.3], [40, 0], {...clamp, easing: ease})}px)`}}>{l1}</div>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 250, color: C.ink, background: C.lime, padding: '0 60px 30px',

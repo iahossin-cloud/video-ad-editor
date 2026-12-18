@@ -414,6 +414,10 @@ def cmd_mix(spec):
         music *= (1 - sm * (1 - db(duck)))[:, None].astype(np.float32)
 
     mix = music + voice + fx
+    pk = float(np.abs(mix).max())
+    print("raw peak", round(pk, 3))
+    if pk > 0.89:
+        mix *= 0.89 / pk
     tmp = os.path.join(d, "mix_raw.wav")
     write_wav(tmp, mix)
     # two-pass loudness normalisation to -14 LUFS / -1.5 dBTP
