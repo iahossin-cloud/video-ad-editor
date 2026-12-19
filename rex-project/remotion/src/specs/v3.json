@@ -1,7 +1,7 @@
 {
  "id": "v3",
  "title": "اسألهم",
- "out_name": "REX_03_اسألهم.mp4",
+ "out_name": "REX_03_اسألهم_معدل.mp4",
  "grade": "eq=contrast=1.04:saturation=1.05:gamma=1.0,colorbalance=rh=0.01:bh=-0.01",
  "duck_db": -16,
  "segments": [

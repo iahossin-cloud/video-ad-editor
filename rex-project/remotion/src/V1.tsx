@@ -2,8 +2,8 @@ import React from 'react';
 import {Img, interpolate, staticFile} from 'remotion';
 import {C, Center, Full, Show, clamp, ease, easeIn, life, rnd, sp, toAr, useFonts, useT} from './common';
 
-// V1 «دورك الجمعة الجاية» — POV / kinetic. Font: Lalezar.
-const F = 'Lalezar';
+// V1 «دورك الجمعة الجاية» — POV / kinetic. Font: PNU.
+const F = 'PNU';
 const shadow = '0 14px 40px rgba(0,0,0,0.45), 0 4px 10px rgba(0,0,0,0.35)';
 
 /** a word that slams in from big scale, with a tiny overshoot */
@@ -98,9 +98,14 @@ const Ranking: React.FC<{t: number}> = ({t}) => {
         const g = interpolate(t, [a + 0.15 + i * 0.12, a + 0.55 + i * 0.12], [0, 1], {...clamp, easing: ease});
         return <div key={i} style={{width: 90, height: 300 * h * g, background: i === 2 ? C.lime : 'rgba(255,255,255,0.85)', borderRadius: 14}} />;
       })}
-      <div style={{fontFamily: F, fontSize: 200, color: C.lime, marginLeft: 20, lineHeight: 1,
+      {/* up arrow drawn in CSS (PNU has no arrow glyph) */}
+      <div style={{marginLeft: 20, width: 130, height: 200, display: 'flex', flexDirection: 'column', alignItems: 'center',
+        filter: 'drop-shadow(0 8px 20px rgba(0,0,0,0.35))',
         transform: `translateY(${interpolate(t, [a + 0.5, a + 0.9], [60, 0], {...clamp, easing: ease})}px)`,
-        opacity: interpolate(t, [a + 0.5, a + 0.7], [0, 1], clamp)}}>↑</div>
+        opacity: interpolate(t, [a + 0.5, a + 0.7], [0, 1], clamp)}}>
+        <div style={{width: 0, height: 0, borderLeft: '65px solid transparent', borderRight: '65px solid transparent', borderBottom: `90px solid ${C.lime}`}} />
+        <div style={{width: 40, height: 110, background: C.lime, borderRadius: '0 0 8px 8px'}} />
+      </div>
     </div>
   </Center>;
 };
@@ -164,9 +169,12 @@ const EndCard: React.FC<{t: number}> = ({t}) => {
 };
 
 export const V1: React.FC = () => {
-  useFonts([{family: F, file: 'Lalezar-Regular.ttf'}]);
+  useFonts([
+    {family: F, file: 'PNU-Regular.ttf', weight: '400'},
+    {family: F, file: 'PNU-Bold.ttf', weight: '700'},
+  ]);
   const t = useT();
-  return <Full>
+  return <Full style={{fontFamily: F, fontWeight: 700}}>
     {/* hook */}
     <Slam t={t} a={0.14} b={2.33} y={1150} size={520} from={2.2}>أنت</Slam>
     <Slam t={t} a={0.60} b={2.33} y={1720} size={230} from={1.8}>على المضمار</Slam>

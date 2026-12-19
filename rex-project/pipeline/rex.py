@@ -181,6 +181,28 @@ def cmd_base(spec):
         futs = [ex.submit(build_segment, spec, i, s, n, d)
                 for i, (s, (a, n)) in enumerate(zip(spec["segments"], tl))]
         segs = [f.result() for f in futs]
+    # "xfade_out": D  -> dissolve the last D seconds of this segment into the
+    # head of the next one. The next clip is pre-rolled by D (in source time),
+    # so it carries on seamlessly at the cut and the total length is unchanged.
+    for i, s in enumerate(spec["segments"]):
+        D = s.get("xfade_out")
+        if not D or i + 1 >= len(spec["segments"]):
+            continue
+        nxt = spec["segments"][i + 1]
+        n_a = tl[i][1]
+        nd = round(D * FPS)
+        pre = {k: v for k, v in nxt.items() if k not in ("freeze", "zoom", "audio", "xfade_out")}
+        pre["in"] = round(nxt["in"] - nd / FPS * nxt.get("speed", 1.0), 4)
+        pre["dur"] = nd / FPS
+        assert pre["in"] >= 0, "not enough source before the next clip for the dissolve"
+        p = build_segment(spec, f"{i:02d}pre", pre, nd, d)
+        xf = os.path.join(d, f"seg_{i:02d}_xf.mp4")
+        run(["ffmpeg", "-v", "error", "-y", "-i", segs[i], "-i", p, "-filter_complex",
+             f"[0:v][1:v]xfade=transition=fade:duration={nd / FPS:.4f}:offset={(n_a - nd) / FPS:.4f},format=yuv420p[v]",
+             "-map", "[v]", "-frames:v", str(n_a), "-c:v", "libx264", "-preset", "veryfast", "-crf", "9",
+             "-pix_fmt", "yuv420p", "-g", "60", "-color_range", "tv", "-colorspace", "bt709",
+             "-color_primaries", "bt709", "-color_trc", "bt709", xf])
+        segs[i] = xf
     lst = os.path.join(d, "list.txt")
     with open(lst, "w") as fh:
         for p in segs:

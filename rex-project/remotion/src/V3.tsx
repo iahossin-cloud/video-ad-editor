@@ -2,8 +2,8 @@ import React from 'react';
 import {Img, interpolate, staticFile} from 'remotion';
 import {C, Center, Full, clamp, ease, easeIn, life, sp, toAr, useFonts, useT} from './common';
 
-// V3 «اسألهم» — testimonials. Font: IBM Plex Sans Arabic. Bib name cards + word-highlight subtitles.
-const F = 'IBM Plex Sans Arabic';
+// V3 «اسألهم» — testimonials. Font: PNU. Bib name cards + word-highlight subtitles.
+const F = 'PNU';
 
 type Chunk = {a: number; b: number; text: string; times?: number[]};
 
@@ -47,7 +47,7 @@ const Bib: React.FC<{t: number; a: number; b: number; num: string; name?: string
       <div style={{height: 70, background: C.purple, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         padding: '0 34px', direction: 'ltr'}}>
         <div style={{width: 22, height: 22, borderRadius: 11, background: '#FAFAF7'}} />
-        <div style={{fontFamily: F, fontWeight: 700, fontSize: 40, color: C.lime, letterSpacing: 6}}>REx · RUNNING EXPERIMENT</div>
+        <div style={{fontFamily: F, fontWeight: 700, fontSize: 36, color: C.lime, letterSpacing: 2, whiteSpace: 'nowrap', lineHeight: 1}}>REx · RUNNING EXPERIMENT</div>
         <div style={{width: 22, height: 22, borderRadius: 11, background: '#FAFAF7'}} />
       </div>
       <div style={{padding: '10px 40px 34px', direction: 'rtl', textAlign: 'center'}}>
@@ -85,14 +85,14 @@ const Tag: React.FC<{t: number}> = ({t}) => {
 };
 
 const subs: Chunk[] = [
-  {a: 0.08, b: 2.15, text: 'أنا لاعبة محترفة بنادي الصفا…', times: [0.13, 0.33, 0.91, 1.43, 1.67]},
+  {a: 0.08, b: 2.15, text: 'أنا لاعبة محترفة بنادي الصفا...', times: [0.13, 0.33, 0.91, 1.43, 1.67]},
   {a: 2.15, b: 3.42, text: 'لعبة تايكوندو.', times: [2.17, 2.55]},
   {a: 3.42, b: 5.28, text: 'يعني ما لي علاقة بالجري', times: [3.43, 3.79, 3.97, 4.37, 4.71]},
   {a: 5.3, b: 6.45, text: 'بس الحمد لله شاركت', times: [5.3, 5.47, 5.83, 6.09]},
   {a: 7.8, b: 9.82, text: 'وجدًا فخورة بهالإنجاز', times: [7.81, 8.21, 8.53]},
-  {a: 11.45, b: 15.3, text: 'أول مرة أجي صفوى…'},
+  {a: 11.45, b: 15.3, text: 'أول مرة أجي صفوى...'},
   {a: 15.35, b: 18.6, text: 'وخلّصت السباق بالمركز الأول'},
-  {a: 20.7, b: 22.4, text: 'تنظيم ممتاز…'},
+  {a: 20.7, b: 22.4, text: 'تنظيم ممتاز...'},
   {a: 22.42, b: 24.96, text: 'ما توقعت هالمستوى من التنظيم'},
   {a: 24.98, b: 28.95, text: 'وكرم الناس والأجواء الإيجابية'},
   {a: 31.1, b: 33.7, text: 'أنا دايم أشارك في سباقات جري كثيرة،'},
@@ -124,11 +124,11 @@ const EndCard: React.FC<{t: number}> = ({t}) => {
 
 export const V3: React.FC = () => {
   useFonts([
-    {family: F, file: 'IBMPlexSansArabic-Regular.ttf', weight: '400'},
-    {family: F, file: 'IBMPlexSansArabic-Bold.ttf', weight: '700'},
+    {family: F, file: 'PNU-Regular.ttf', weight: '400'},
+    {family: F, file: 'PNU-Bold.ttf', weight: '700'},
   ]);
   const t = useT();
-  return <Full>
+  return <Full style={{fontFamily: F}}>
     <Tag t={t} />
     <Bib t={t} a={0.5} b={5.15} num="290" name="مريم" line={`الأولى · ${toAr(5)} كم`} />
     <Big t={t} a={6.4} b={7.78} l1="وأخذت" l2="المركز الأول" hit={7.17} />

@@ -1,7 +1,7 @@
 {
  "id": "v2",
  "title": "ما أحد يركض لحاله",
- "out_name": "REX_02_ما_أحد_يركض_لحاله.mp4",
+ "out_name": "REX_02_ما_أحد_يركض_لحاله_معدل.mp4",
  "grade": "colorbalance=rs=0.025:bs=-0.03:rm=0.03:gm=0.005:bm=-0.025:rh=0.02:bh=-0.02,eq=contrast=1.03:saturation=1.06:gamma=1.01",
  "duck_db": -14,
  "segments": [
@@ -78,45 +78,13 @@
   {
    "src": "jri_root/jri_root_01.mp4",
    "in": 26.0,
-   "dur": 4.0,
+   "dur": 2.03,
    "zoom": [
     1.0,
-    1.12
+    1.061
    ],
    "zy": 0.45,
-   "audio": {
-    "gain_db": 2,
-    "speech": true,
-    "hp": 120,
-    "env": [
-     [
-      0,
-      -60
-     ],
-     [
-      1.1,
-      -60
-     ],
-     [
-      1.35,
-      0
-     ],
-     [
-      3.3,
-      0
-     ],
-     [
-      3.45,
-      -60
-     ]
-    ]
-   }
-  },
-  {
-   "src": "jri_root/jri_root_01.mp4",
-   "in": 32.0,
-   "dur": 2.0,
-   "speed": 0.6
+   "xfade_out": 0.4
   },
   {
    "src": "kids_winners/kids_winners_10.mp4",
@@ -155,7 +123,7 @@
  "music": [
   {
    "file": "rex_music_entry/rex_music_entry_01.mp3",
-   "offset": 5.877,
+   "offset": 7.847,
    "at": 0,
    "gain_db": 0,
    "fade_in": 1.2,
@@ -177,7 +145,7 @@
    "gain_db": -18
   },
   {
-   "t": 28.9,
+   "t": 26.93,
    "name": "swell_v2",
    "args": {
     "len": 1.6,
@@ -186,7 +154,7 @@
    "gain_db": -16
   },
   {
-   "t": 30.5,
+   "t": 28.53,
    "name": "boom_v2",
    "args": {
     "len": 2.6,
@@ -197,17 +165,17 @@
    "gain_db": -9
   },
   {
-   "t": 30.5,
+   "t": 28.53,
    "name": "bank:impact_4",
    "gain_db": -13
   },
   {
-   "t": 40.0,
+   "t": 36.03,
    "name": "bank:clink_1",
    "gain_db": -20
   },
   {
-   "t": 46.55,
+   "t": 42.58,
    "name": "bank:ding_2",
    "gain_db": -15
   }

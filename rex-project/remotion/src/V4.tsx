@@ -2,10 +2,11 @@ import React from 'react';
 import {Img, interpolate, staticFile} from 'remotion';
 import {C, Center, Full, clamp, ease, easeIn, life, sp, toAr, useFonts, useT} from './common';
 
-// V4 «خلف كل سباق… نظام» — systems / HUD. Font: Readex Pro.
-const F = 'Readex Pro';
+// V4 «خلف كل سباق... نظام» — systems / HUD. Font: PNU.
+const F = 'PNU';
 const sh = '0 6px 24px rgba(0,0,0,0.55)';
 const END = 45;
+const PAD = 70;
 
 /** persistent race clock + viewfinder corners */
 const Hud: React.FC<{t: number}> = ({t}) => {
@@ -38,6 +39,7 @@ const Callout: React.FC<{t: number; a: number; b: number; idx?: string; text: st
     const p = interpolate(t, [a, a + 0.35], [0, 1], {...clamp, easing: ease});
     const out = interpolate(t, [b - 0.18, b], [0, 1], {...clamp, easing: easeIn});
     const w = interpolate(t, [a, a + 0.4], [0, 1], {...clamp, easing: ease});
+    const ps = interpolate(t, [a + 0.15, a + 0.5], [0, 1], {...clamp, easing: ease});
     return <div style={{position: 'absolute', top: y, right: 140, left: 140, direction: 'rtl', opacity: 1 - out,
       transform: `translateX(${-out * 120}px)`}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 26}}>
@@ -45,13 +47,14 @@ const Callout: React.FC<{t: number; a: number; b: number; idx?: string; text: st
           borderRadius: 14, transform: `scale(${p})`}}>{idx}</div>}
         <div style={{height: 6, width: 360 * w, background: C.lime, borderRadius: 3}} />
       </div>
-      <div style={{overflow: 'hidden', marginTop: 14}}>
+      {/* PAD: room for PNU's tall ascenders/descenders inside the clip box, layout unchanged */}
+      <div style={{overflow: 'hidden', marginTop: 14 - PAD, paddingTop: PAD, paddingBottom: PAD, marginBottom: -PAD}}>
         <div style={{fontFamily: F, fontWeight: 700, fontSize: 150, color: C.white, textShadow: sh, lineHeight: 1.3,
-          transform: `translateY(${(1 - p) * 110}%)`}}>{text}</div>
+          transform: `translateY(calc(${(1 - p) * 110}% + ${(1 - p) * PAD * 1.3}px))`}}>{text}</div>
       </div>
-      {sub && <div style={{overflow: 'hidden'}}>
+      {sub && <div style={{overflow: 'hidden', marginTop: -PAD, paddingTop: PAD, paddingBottom: PAD, marginBottom: -PAD}}>
         <div style={{fontFamily: F, fontWeight: 400, fontSize: 92, color: C.lime, textShadow: sh, lineHeight: 1.35,
-          transform: `translateY(${(1 - interpolate(t, [a + 0.15, a + 0.5], [0, 1], {...clamp, easing: ease})) * 110}%)`}}>{sub}</div>
+          transform: `translateY(calc(${(1 - ps) * 110}% + ${(1 - ps) * PAD * 1.3}px))`}}>{sub}</div>
       </div>}
     </div>;
   };
@@ -78,7 +81,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
   const out = interpolate(t, [2.4, 2.6], [0, 1], clamp);
   return <Center y={560} style={{opacity: 1 - out}}>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 210, color: C.white, textShadow: sh, opacity: s1,
-      letterSpacing: interpolate(s1, [0, 1], [40, 0])}}>كل ثانية…</div>
+      letterSpacing: interpolate(s1, [0, 1], [40, 0])}}>كل ثانية...</div>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 250, color: C.lime, textShadow: sh, opacity: s2,
       transform: `scale(${interpolate(s2, [0, 1], [1.3, 1])})`}}>محسوبة</div>
   </Center>;
@@ -103,8 +106,8 @@ const Stats: React.FC<{t: number}> = ({t}) => {
   const a = 34.1, b = 36.45;
   const o = life(t, a, b, 0.2, 0.15);
   if (o <= 0) return null;
-  const n1 = Math.round(interpolate(t, [a + 0.2, a + 0.9], [0, 9], {...clamp, easing: ease}));
-  const n2 = Math.round(interpolate(t, [a + 0.35, a + 1.3], [0, 212], {...clamp, easing: ease}));
+  const n1 = Math.round(interpolate(t, [a + 0.2, a + 0.9], [0, 10], {...clamp, easing: ease}));
+  const n2 = Math.round(interpolate(t, [a + 0.35, a + 1.3], [0, 300], {...clamp, easing: ease}));
   const box = (n: number, label: string) => <div style={{background: 'rgba(21,18,46,0.7)', borderRadius: 30, padding: '20px 50px 30px',
     border: `4px solid ${C.lime}`, textAlign: 'center', minWidth: 640}}>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 230, color: C.lime, lineHeight: 1.1}}>{toAr(n)}</div>
@@ -125,8 +128,8 @@ const EndCard: React.FC<{t: number}> = ({t}) => {
   return <Full>
     <Full style={{background: `linear-gradient(180deg, rgba(21,18,46,${bg}) 0%, rgba(46,49,145,${bg}) 100%)`}} />
     <Center y={900}>
-      <div style={{...it(0.2), fontFamily: F, fontWeight: 600, fontSize: 130, color: C.white, lineHeight: 1.3}}>من نادي الصفا…</div>
-      <div style={{...it(0.6), fontFamily: F, fontWeight: 700, fontSize: 160, color: C.lime, lineHeight: 1.3}}>إلى كل أندية المملكة</div>
+      <div style={{...it(0.2), fontFamily: F, fontWeight: 600, fontSize: 130, color: C.white, lineHeight: 1.3}}>من صفوى</div>
+      <div style={{...it(0.6), fontFamily: F, fontWeight: 700, fontSize: 160, color: C.lime, lineHeight: 1.3}}>إلى كل المملكة</div>
       <Img src={staticFile('rex_logo_cut.png')} style={{...it(1.1), width: 900, marginTop: 150}} />
       <div style={{...it(1.4), fontFamily: F, fontWeight: 600, fontSize: 104, color: C.white, marginTop: 100, direction: 'ltr', letterSpacing: 2}}>www.sport-rex.com</div>
       <div style={{...it(1.55), fontFamily: F, fontWeight: 400, fontSize: 86, color: C.grey, marginTop: 16, direction: 'ltr'}}>@rex.sport400</div>
@@ -135,9 +138,12 @@ const EndCard: React.FC<{t: number}> = ({t}) => {
 };
 
 export const V4: React.FC = () => {
-  useFonts([{family: F, file: 'ReadexPro-VF.ttf', weight: '160 700'}]);
+  useFonts([
+    {family: F, file: 'PNU-Regular.ttf', weight: '400'},
+    {family: F, file: 'PNU-Bold.ttf', weight: '700'},
+  ]);
   const t = useT();
-  return <Full>
+  return <Full style={{fontFamily: F}}>
     <Hud t={t} />
     <Hook t={t} />
     <Callout t={t} a={8.1} b={9.9} idx="01" text="قبل الانطلاق" />
