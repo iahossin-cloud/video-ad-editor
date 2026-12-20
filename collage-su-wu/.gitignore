@@ -1,0 +1,9 @@
+node_modules/
+src/
+pieces/
+stills/
+check/
+*.mp4
+*.wav
+tr_log.txt
+render_log.txt
