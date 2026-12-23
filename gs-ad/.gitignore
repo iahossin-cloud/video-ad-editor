@@ -1,0 +1,5 @@
+# media, client assets and renders stay local (public repo)
+*
+!.gitignore
+!*.py
+!*.sh
