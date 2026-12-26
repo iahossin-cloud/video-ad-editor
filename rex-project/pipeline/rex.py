@@ -441,6 +441,7 @@ def cmd_mix(spec):
             clip = clip[::-1].copy()
         place(fx, clip, e["t"], db(e.get("gain_db", -6)))
 
+    voice *= db(spec.get("voice_db", 0))
     # duck music under speech (smoothed)
     duck = spec.get("duck_db", -12)
     if speech_mask.any():
@@ -453,6 +454,9 @@ def cmd_mix(spec):
         music *= (1 - sm * (1 - db(duck)))[:, None].astype(np.float32)
 
     mix = music + voice + fx
+    if os.environ.get("REX_STEMS"):
+        np.savez_compressed(os.path.join(d, "stems.npz"), music=music, voice=voice, fx=fx,
+                            speech=speech_mask.astype(np.uint8))
     pk = float(np.abs(mix).max())
     print("raw peak", round(pk, 3))
     if pk > 0.89:

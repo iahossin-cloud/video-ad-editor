@@ -35,8 +35,8 @@
    }
   },
   {
-   "src": "adults/adults_06.mp4",
-   "in": 0.2,
+   "src": "adults/adults_08.mp4",
+   "in": 2.0,
    "dur": 2.6,
    "audio": {
     "src": "root/last_place.mp4",
@@ -104,8 +104,8 @@
    }
   },
   {
-   "src": "root/root_06.mp4",
-   "in": 0.6,
+   "src": "crowd/crowd_05.mp4",
+   "in": 0.3,
    "dur": 1.2666666666666666,
    "audio": {
     "src": "root/last_place.mp4",
@@ -116,8 +116,8 @@
    }
   },
   {
-   "src": "crowd/crowd_05.mp4",
-   "in": 4.6,
+   "src": "root/root_02.mp4",
+   "in": 0.3,
    "dur": 1.6666666666666667,
    "audio": {
     "src": "root/last_place.mp4",
@@ -143,8 +143,8 @@
    }
   },
   {
-   "src": "adults/adults_10.mp4",
-   "in": 20.0,
+   "src": "crowd/crowd_02.mp4",
+   "in": 0.4,
    "dur": 3.2,
    "zoom": [
     1.0,
@@ -195,20 +195,20 @@
  ],
  "music": [
   {
-   "file": "music/r2.mp3",
-   "offset": 0.0,
+   "file": "/tmp/claude-0/s/809004609554/scratchpad/rex2/src/music/r2.mp3",
+   "offset": 27.844,
    "at": 0,
-   "gain_db": -3,
+   "gain_db": -6,
    "fade_in": 0.05,
    "fade_out": 1.5,
    "env": [
     [
      0,
-     -11
+     -5
     ],
     [
      17.066666666666666,
-     -6
+     -3
     ],
     [
      18.317,
@@ -240,7 +240,7 @@
   {
    "type": "slam",
    "a": 2.267,
-   "b": 3.167,
+   "b": 2.867,
    "text": "لا والله",
    "size": 300,
    "y": 2500,
@@ -307,7 +307,8 @@
    "l2": "فوز"
   }
  ],
- "duck_db": -12,
+ "duck_db": -17,
  "drop": 18.317,
- "total": 22.666666666666668
+ "total": 22.666666666666668,
+ "voice_db": 5
 }

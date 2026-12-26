@@ -67,14 +67,19 @@
    "dur": 1.2
   },
   {
-   "src": "adults/adults_07.mp4",
-   "in": 1.15,
+   "src": "kids/kids_19.mp4",
+   "in": 9.55,
    "dur": 0.9333333333333333
   },
   {
-   "src": "root/root_04.mp4",
-   "in": 7.55,
+   "src": "winners/winners_17.mp4",
+   "in": 1.55,
    "dur": 0.9666666666666667,
+   "zoom": [
+    1.12,
+    1.18
+   ],
+   "zy": 0.4,
    "speed": 0.5
   },
   {
@@ -210,8 +215,8 @@
  ],
  "music": [
   {
-   "file": "music/r1.mp3",
-   "offset": 0.0,
+   "file": "/tmp/claude-0/s/809004609554/scratchpad/rex2/src/music/r1.mp3",
+   "offset": 8.835,
    "at": 0,
    "gain_db": -2,
    "fade_in": 0.05,
@@ -219,11 +224,11 @@
    "env": [
     [
      0,
-     -15
+     -7
     ],
     [
      9.75,
-     -12
+     -5
     ],
     [
      11.25,
@@ -412,7 +417,9 @@
    "cta": "احجز الحين"
   }
  ],
- "duck_db": -13,
+ "duck_db": -18,
  "drop": 11.25,
- "total": 30.0
+ "prefer_entrance": 20.0,
+ "total": 30.0,
+ "voice_db": 6
 }
