@@ -128,22 +128,22 @@
   {
    "name": "bank:swish_11",
    "t": 0.0,
-   "gain_db": -12
+   "gain_db": -15
   },
   {
    "name": "bank:air_1",
    "t": 4.283,
-   "gain_db": -14
+   "gain_db": -20
   },
   {
    "name": "bank:swish_6",
    "t": 7.833,
-   "gain_db": -11
+   "gain_db": -15
   },
   {
    "name": "bank:impact_4",
    "t": 20.267,
-   "gain_db": -9
+   "gain_db": -14
   }
  ],
  "music": [

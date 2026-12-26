@@ -29,7 +29,7 @@
    "zy": 0.72,
    "audio": {
     "speech": true,
-    "gain_db": 0
+    "gain_db": 4
    }
   },
   {
@@ -143,34 +143,49 @@
  ],
  "sfx": [
   {
-   "name": "bank:hit_1",
-   "t": 0.45,
-   "gain_db": -9
+   "name": "bank:swish_1",
+   "t": 0.0,
+   "gain_db": -20
   },
   {
    "name": "bank:swish_3",
    "t": 1.86,
-   "gain_db": -10
+   "gain_db": -18
   },
   {
-   "name": "bank:impact_3",
-   "t": 4.08,
-   "gain_db": -6
+   "name": "swell",
+   "t": 3.17,
+   "gain_db": -22,
+   "args": {
+    "len": 0.9,
+    "f": 110
+   }
+  },
+  {
+   "name": "boom",
+   "t": 4.12,
+   "gain_db": -19,
+   "args": {
+    "len": 1.0,
+    "f0": 50,
+    "f1": 30,
+    "decay": 4
+   }
   },
   {
    "name": "bank:paper_1",
    "t": 7.463,
-   "gain_db": -12
+   "gain_db": -18
   },
   {
    "name": "bank:paper_2",
    "t": 8.863,
-   "gain_db": -12
+   "gain_db": -18
   },
   {
    "name": "bank:paper_4",
    "t": 10.413,
-   "gain_db": -12
+   "gain_db": -18
   },
   {
    "name": "riser",
@@ -184,7 +199,7 @@
   {
    "name": "boom",
    "t": 11.25,
-   "gain_db": -9,
+   "gain_db": -13,
    "args": {
     "len": 1.6
    }
@@ -200,7 +215,7 @@
   {
    "name": "bank:air_2",
    "t": 19.667,
-   "gain_db": -12
+   "gain_db": -14
   },
   {
    "name": "bank:ding_1",
@@ -210,7 +225,7 @@
   {
    "name": "bank:impact_1",
    "t": 26.45,
-   "gain_db": -8
+   "gain_db": -12
   }
  ],
  "music": [
@@ -225,6 +240,22 @@
     [
      0,
      -7
+    ],
+    [
+     3.7499999999999996,
+     -6.2
+    ],
+    [
+     3.9799999999999995,
+     -45
+    ],
+    [
+     4.6499999999999995,
+     -45
+    ],
+    [
+     5.0,
+     -6.0
     ],
     [
      9.75,

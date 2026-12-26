@@ -105,16 +105,18 @@ def r1():
     b = B("r1", "REX_01_أصعب_خط.mp4", "أصعب خط")
     # scene 1: walks up, points at the start line
     b.seg("s1a", "v1/scene_1.mp4", 1.45, 4.0, audio=True, zoom=[1.0, 1.05], zy=0.6)
-    b.seg("s1b", "v1/scene_1.mp4", 5.45, 0.733, audio=True, zoom=[1.14, 1.18], zy=0.72)
+    b.seg("s1b", "v1/scene_1.mp4", 5.45, 0.733, audio={"speech": True, "gain_db": 4}, zoom=[1.14, 1.18], zy=0.72)
     b.ov("slam", b.at("s1a", 1.90), b.at("s1a", 3.30), text="أصعب شي", size=330, y=1050, from_=2.0)
     b.ov("slam", b.at("s1a", 2.71), b.at("s1a", 3.30), text="في السباق", size=200, y=1440, from_=1.6)
     b.ov("slam", b.at("s1a", 3.36), b.start("s1b") - 0.05, text="مو خط النهاية", size=240, y=1150, out="up")
     b.ov("bar", b.at("s1a", 3.67), b.start("s1b") - 0.05, y=1450, w=1100)
     hit = b.at("s1b", 5.55)
     b.ov("slam", hit, b.end("s1b"), text="هذا.", size=560, y=760, color="#B1D135", from_=2.2, out="zoom")
-    b.fx("bank:hit_1", b.at("s1a", 1.90), -9)
-    b.fx("bank:swish_3", b.at("s1a", 3.36) - 0.05, -10)
-    b.fx("bank:impact_3", hit - 0.02, -6)
+    b.fx("bank:swish_1", 0.0, -20)
+    b.fx("bank:swish_3", b.at("s1a", 3.36) - 0.05, -18)
+    # «هذا»: no impact. A soft inhale pulls into the word, the music drops out, a felt (not heard) sub under it
+    b.fx("swell", hit - 0.93, -22, args={"len": 0.9, "f": 110})
+    b.fx("boom", hit + 0.02, -19, args={"len": 1.0, "f0": 50, "f1": 30, "decay": 4})
     # scene 2: the excuses
     b.seg("s2", "v1/scene_2.mp4", 0.95, 6.45, audio=True, zoom=[1.0, 1.06], zy=0.4)
     b.ov("sub", b.at("s2", 1.10), b.at("s2", 3.55), text="أكثرنا واقف ورا الخط ويقول:",
@@ -124,7 +126,7 @@ def r1():
     b.ov("chips", b.at("s2", 3.6), vo_at + 0.75, y=430, strike=vo_at + 0.1,
          items=[{"t": b.at("s2", a), "text": s} for a, s in ex])
     for (a, _), n in zip(ex, ("paper_1", "paper_2", "paper_4")):
-        b.fx("bank:" + n, b.at("s2", a), -12)
+        b.fx("bank:" + n, b.at("s2", a), -18)
     # VO 1 over race footage (gap after «المستويات» shortened)
     b.voice("v1/vo_1.m4a", 2.10, 4.25, vo_at)
     vo2_at = vo_at + 4.25 + 0.30
@@ -144,12 +146,12 @@ def r1():
     b.ov("sub", vb(7.72), vb(9.35), text="واحد ينافس على المركز،", times=[vb(x) for x in (7.75, 8.15, 8.5, 8.65)], y=2700)
     b.ov("sub", vb(9.5), vb(11.3), text="وواحد ينافس زمنه القديم.", times=[vb(x) for x in (9.6, 10.0, 10.4, 10.8)], y=2700)
     b.fx("riser", vo_at - 1.6, -14, args={"len": 1.6, "top": 7000})
-    b.fx("boom", vo_at, -9, args={"len": 1.6})
+    b.fx("boom", vo_at, -13, args={"len": 1.6})
     b.fx("whoosh", b.start("b6") - 0.2, -13, args={"len": 0.5})
     # scene 3: crosses the line (slow), then the line to camera
     b.seg("s3a", "v1/scene_3.mp4", 2.75, 0.9, speed=0.5)
     b.seg("s3b", "v1/scene_3.mp4", 3.20, 3.433, audio=True, zoom=[1.0, 1.04], zy=0.3)
-    b.fx("bank:air_2", b.start("s3a"), -12)
+    b.fx("bank:air_2", b.start("s3a"), -14)
     b.ov("big", b.at("s3b", 4.40), b.end("s3b"), l1="الخطوة الأولى عليك", l2="والباقي علينا",
          hit=b.at("s3b", 5.85), y=2450, s1=160, s2=230)
     # ending: walk to the finish arch, VO 2, logo
@@ -160,9 +162,9 @@ def r1():
     b.ov("top", v2(1.3), v2(3.4), l1="الجمعة الجاية", l2="مكانك هني", hit=v2(2.4), y=380)
     b.fx("bank:ding_1", v2(2.4), -14)
     b.ov("end", v2(3.35), 99, cta="احجز الحين")
-    b.fx("bank:impact_1", v2(3.35) + 0.15, -8)
+    b.fx("bank:impact_1", v2(3.35) + 0.15, -12)
     b.music(1, music_offset(1), gain=-2,
-            env=[[0, -7], [vo_at - 1.5, -5], [vo_at, 0], [b.start("s3a"), -1], [b.start("s3b"), -9], [e0, -6], [v2(3.4), -1]])
+            env=[[0, -7], [hit - 0.35, -6.2], [hit - 0.12, -45], [hit + 0.55, -45], [hit + 0.9, -6.0], [vo_at - 1.5, -5], [vo_at, 0], [b.start("s3a"), -1], [b.start("s3b"), -9], [e0, -6], [v2(3.4), -1]])
     b.spec["drop"] = vo_at
     b.spec["prefer_entrance"] = 20.0   # quiet intro under the talk, full band on the VO
     return b
@@ -260,8 +262,8 @@ def r4():
     b.seg("b", "root/root_04.mp4", 6.2, 2.0, speed=0.5)
     b.seg("c", "root/root_04.mp4", 7.95, 1.1, snap=True)
     b.ov("slam", b.start("b"), b.end("c"), text="للمنصة", size=300, y=380, box=True, from_=1.8)
-    b.fx("bank:swish_2", b.start("b") - 0.05, -10)
-    b.fx("boom", b.start("b"), -10, args={"len": 1.2, "f0": 65})
+    b.fx("bank:swish_2", b.start("b") - 0.05, -14)
+    b.fx("boom", b.start("b"), -13, args={"len": 1.2, "f0": 65})
     m = [("m1", "winners/winners_12.mp4", 1.4, 1.0, 1), ("m2", "winners/winners_10.mp4", 0.0, 1.0, 1),
          ("m3", "winners/winners_14.mp4", 0.5, 1.0, 1), ("m4", "winners/winners_21.mp4", 2.0, 1.6, 0.5),
          ("m5", "winners/winners_02.mp4", 0.3, 1.0, 1), ("m7", "winners/winners_27.mp4", 0.3, 1.4, 1), ("m8", "winners/winners_22.mp4", 2.9, 1.2, 1)]
@@ -271,7 +273,7 @@ def r4():
     b.ov("slam", b.start("m3"), b.end("m4"), text="المركز الثاني", size=200, y=380)
     b.ov("slam", b.start("m5"), b.end("m8"), text="المركز الأول", size=220, y=380, box=True)
     for n, k in zip(("m1", "m3", "m5"), ("hit_3", "hit_4", "hit_5")):
-        b.fx("bank:" + k, b.start(n), -12)
+        b.fx("bank:" + k, b.start(n), -15)
     # testimonial (#287)
     b.seg("t", "comments/comments_03.mp4", 26.42, 3.45, audio={"speech": True, "gain_db": 2, "hp": 90}, zoom=[1.25, 1.3], zy=0.3)
     b.ov("sub", b.start("t") + 0.05, b.end("t"), text="كانت تجربة ممتازة، وأنصح اللي ما شارك يشارك")
@@ -282,12 +284,12 @@ def r4():
     b.ov("sub", b.at("co", 0.4), b.at("co", 2.75), text="تجربة الجري الرياضية، نخلّي الجميع")
     b.ov("slam", b.at("co", 2.75), b.at("co", 4.05), text="يكون المركز الأول", size=210, y=420, box=True)
     b.ov("slam", b.at("co", 4.05), b.end("co") + 0.1, text="وهذا مكانك", size=300, y=420, color="#B1D135", from_=1.8)
-    b.fx("bank:impact_5", b.at("co", 2.75), -10)
+    b.fx("bank:impact_5", b.at("co", 2.75), -19)
     e0 = b.t
     b.seg("z", "root/coach.mp4", 5.05, 0.45)
     b.seg("z2", "winners/winners_24.mp4", 0.5, 2.4)
     b.ov("end", e0, 99, cta="سجّل الحين")
-    b.fx("bank:impact_2", e0 + 0.15, -9)
+    b.fx("bank:impact_2", e0 + 0.15, -13)
     b.music(4, music_offset(4), gain=-2, env=[[0, -2], [b.start("t") - 0.3, -2], [b.start("t"), -10], [b.start("g"), -2],
                                              [b.start("co"), -10], [e0, 0]])
     b.spec["drop"] = b.start("b")
@@ -301,7 +303,7 @@ def r5():
     sp = {"speech": True, "gain_db": 2, "hp": 90}
     b.seg("a", "adults/adults_07.mp4", 0.85, 1.0)
     b.ov("slam", 0.05, b.end("a") + 0.7, text="متعوّد على الماراثون؟", size=200, y=420, from_=1.5)
-    b.fx("bank:swish_11", 0.0, -12)
+    b.fx("bank:swish_11", 0.0, -15)
     # «أغلب شي ألعب مسافات طويلة… ماراثون ونص ماراثون»
     b.seg("c1", C4, 31.10, 2.25, audio=dict(sp), zoom=[1.3, 1.35], zy=0.25)
     b.seg("c2", C4, 34.10, 1.05, audio=dict(sp), zoom=[1.45, 1.48], zy=0.23)
@@ -314,10 +316,10 @@ def r5():
     b.seg("r2", "adults/adults_10.mp4", 14.0, 0.95, audio={"src": C4, "a_in": 35.15 + 1.3, **sp})
     b.seg("r3", "adults/adults_04.mp4", 0.0, 1.25, audio={"src": C4, "a_in": 35.15 + 2.25, **sp})
     b.ov("sub", v0 + 0.03, b.end("r3"), text="لكن تغيير جميل، إن الواحد يشارك في سباقات المضمار")
-    b.fx("bank:air_1", v0 - 0.05, -14)
+    b.fx("bank:air_1", v0 - 0.05, -20)
     b.seg("r4", "adults/adults_10.mp4", 16.0, 1.9, snap=True)
     b.ov("slam", b.start("r4"), b.end("r4"), text="المضمار غير", size=300, y=430, box=True, from_=1.8)
-    b.fx("bank:swish_6", b.start("r4"), -11)
+    b.fx("bank:swish_6", b.start("r4"), -15)
     # «بس جميل جداً إن الواحد ينوّع في الرياضة»
     b.seg("c3", C4, 43.82, 3.65, audio=dict(sp), zoom=[1.3, 1.36], zy=0.25)
     b.ov("sub", b.start("c3") + 0.03, b.at("c3", 45.9), text="بس جميل جداً إن الواحد")
@@ -331,7 +333,7 @@ def r5():
     e0 = b.t
     b.seg("z", "adults/adults_05.mp4", 2.5, 2.7, zoom=[1.0, 1.06])
     b.ov("end", b.at("rc", 4.45), 99, l1="نوّع رياضتك", l2="جرّب المضمار")
-    b.fx("bank:impact_4", e0 + 0.5, -9)
+    b.fx("bank:impact_4", e0 + 0.5, -14)
     b.music(5, music_offset(5), gain=-5, env=[[0, -1], [b.start("c1") - 0.2, -1], [b.start("c1"), -10], [b.start("r4"), -1],
                                              [b.start("c3"), -10], [b.start("h"), -6], [b.start("rc"), -11], [e0, 0]])
     b.spec["drop"] = 0.0

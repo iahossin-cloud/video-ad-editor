@@ -102,12 +102,12 @@
   {
    "name": "bank:swish_2",
    "t": 1.65,
-   "gain_db": -10
+   "gain_db": -14
   },
   {
    "name": "boom",
    "t": 1.7,
-   "gain_db": -10,
+   "gain_db": -13,
    "args": {
     "len": 1.2,
     "f0": 65
@@ -116,27 +116,27 @@
   {
    "name": "bank:hit_3",
    "t": 4.967,
-   "gain_db": -12
+   "gain_db": -15
   },
   {
    "name": "bank:hit_4",
    "t": 7.133,
-   "gain_db": -12
+   "gain_db": -15
   },
   {
    "name": "bank:hit_5",
    "t": 9.9,
-   "gain_db": -12
+   "gain_db": -15
   },
   {
    "name": "bank:impact_5",
    "t": 21.05,
-   "gain_db": -10
+   "gain_db": -19
   },
   {
    "name": "bank:impact_2",
    "t": 23.483,
-   "gain_db": -9
+   "gain_db": -13
   }
  ],
  "music": [
