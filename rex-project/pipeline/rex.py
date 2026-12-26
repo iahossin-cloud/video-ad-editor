@@ -14,8 +14,8 @@ import json, os, subprocess, sys, math, shutil
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
-FPS = 60
-W, H = 2160, 3840
+FPS = int(os.environ.get("REX_FPS", 60))
+W, H = int(os.environ.get("REX_W", 2160)), int(os.environ.get("REX_H", 3840))
 SR = 48000
 SRC = os.environ.get("REX_SRC", "/tmp/claude-0/s/809004609554/scratchpad/src")
 WORK = os.environ.get("REX_WORK", "/tmp/claude-0/s/809004609554/scratchpad/work")
@@ -391,6 +391,10 @@ def cmd_mix(spec):
     speech_mask = np.zeros(N, np.float32)
 
     for m in spec.get("music", []):
+        mp = m["file"] if m["file"].startswith("/") else os.path.join(SRC, m["file"])
+        if not os.path.exists(mp):
+            print("WARNING: music missing, mixing without it:", mp)
+            continue
         clip = load_audio(os.path.join(SRC, m["file"]) if not m["file"].startswith("/") else m["file"],
                           m.get("offset", 0), m.get("len", total - m.get("at", 0)) + 0.1)
         clip = edge_fade(clip, m.get("fade_in", 0.02), m.get("fade_out", 1.5))
@@ -417,6 +421,19 @@ def cmd_mix(spec):
         if ka.get("speech"):
             st = int(a / FPS * SR)
             speech_mask[st:st + len(clip)] = 1
+
+    # free-standing voice pieces (voice-over files placed on the timeline)
+    for v in spec.get("voice", []):
+        clip = load_audio(v["file"] if v["file"].startswith("/") else os.path.join(SRC, v["file"]),
+                          v.get("offset", 0), v["len"])
+        clip = edge_fade(clip, v.get("fi", 0.02), v.get("fo", 0.04))
+        if v.get("hp"):
+            from scipy.signal import butter, sosfilt
+            clip = sosfilt(butter(2, v["hp"], "high", fs=SR, output="sos"), clip, axis=0).astype(np.float32)
+        clip *= db(v.get("gain_db", 0))
+        place(voice, clip, v["at"])
+        st = int(v["at"] * SR)
+        speech_mask[st:st + len(clip)] = 1
 
     for e in spec.get("sfx", []):
         clip = sfx(e["name"], **e.get("args", {}))
@@ -484,7 +501,7 @@ def cmd_final(spec):
     run(["ffmpeg", "-v", "error", "-y", "-i", base, "-framerate", str(FPS), "-start_number", "0", "-i", ov, "-i", mix,
          "-filter_complex", fc, "-map", "[v]", "-map", "2:a",
          "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-maxrate", "90M", "-bufsize", "180M",
-         "-profile:v", "high", "-level:v", "5.2", "-pix_fmt", "yuv420p", "-r", "60",
+         "-profile:v", "high", "-level:v", "5.2", "-pix_fmt", "yuv420p", "-r", str(FPS),
          "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
          "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart",
          "-threads", "4", out + ".part.mp4"])

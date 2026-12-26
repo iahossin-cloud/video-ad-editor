@@ -1,0 +1,277 @@
+{
+ "id": "r5",
+ "title": "جرّب المضمار",
+ "out_name": "REX_05_جرب_المضمار.mp4",
+ "grade": "eq=contrast=1.07:saturation=1.10:gamma=0.985,colorbalance=rs=0.012:bs=0.022:rh=0.022:bh=-0.012,vignette=angle=0.42",
+ "segments": [
+  {
+   "src": "adults/adults_06.mp4",
+   "in": 0.2,
+   "dur": 2.0
+  },
+  {
+   "src": "comments/comments_04.mp4",
+   "in": 31.1,
+   "dur": 2.2666666666666666,
+   "zoom": [
+    1.3,
+    1.35
+   ],
+   "zy": 0.25,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "comments/comments_04.mp4",
+   "in": 34.1,
+   "dur": 1.0666666666666667,
+   "zoom": [
+    1.45,
+    1.48
+   ],
+   "zy": 0.23,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "adults/adults_10.mp4",
+   "in": 2.0,
+   "dur": 1.3,
+   "audio": {
+    "src": "comments/comments_04.mp4",
+    "a_in": 35.15,
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "adults/adults_07.mp4",
+   "in": 1.2,
+   "dur": 0.9333333333333333,
+   "audio": {
+    "src": "comments/comments_04.mp4",
+    "a_in": 36.449999999999996,
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "adults/adults_04.mp4",
+   "in": 0.0,
+   "dur": 1.2666666666666666,
+   "audio": {
+    "src": "comments/comments_04.mp4",
+    "a_in": 37.4,
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "adults/adults_09.mp4",
+   "in": 4.5,
+   "dur": 1.9
+  },
+  {
+   "src": "comments/comments_04.mp4",
+   "in": 43.82,
+   "dur": 3.6666666666666665,
+   "zoom": [
+    1.3,
+    1.36
+   ],
+   "zy": 0.25,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "root/root_05.mp4",
+   "in": 0.35,
+   "dur": 1.6,
+   "audio": {
+    "gain_db": -4
+   }
+  },
+  {
+   "src": "root/reception.mov",
+   "in": 0.05,
+   "dur": 5.0,
+   "audio": {
+    "speech": true,
+    "gain_db": 1,
+    "hp": 90
+   }
+  },
+  {
+   "src": "adults/adults_08.mp4",
+   "in": 1.0,
+   "dur": 2.7,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  }
+ ],
+ "voice": [],
+ "sfx": [
+  {
+   "name": "bank:swish_11",
+   "t": 0.0,
+   "gain_db": -12
+  },
+  {
+   "name": "bank:air_1",
+   "t": 5.283,
+   "gain_db": -14
+  },
+  {
+   "name": "bank:swish_6",
+   "t": 8.833,
+   "gain_db": -11
+  },
+  {
+   "name": "bank:impact_4",
+   "t": 21.5,
+   "gain_db": -9
+  }
+ ],
+ "music": [
+  {
+   "file": "music/r5.mp3",
+   "offset": 0.0,
+   "at": 0,
+   "gain_db": -2,
+   "fade_in": 0.05,
+   "fade_out": 1.2,
+   "env": [
+    [
+     0,
+     -1
+    ],
+    [
+     1.8,
+     -1
+    ],
+    [
+     2.0,
+     -10
+    ],
+    [
+     8.833333333333334,
+     -1
+    ],
+    [
+     10.733333333333333,
+     -10
+    ],
+    [
+     14.4,
+     -6
+    ],
+    [
+     16.0,
+     -11
+    ],
+    [
+     21.0,
+     0
+    ]
+   ]
+  }
+ ],
+ "ov": [
+  {
+   "type": "slam",
+   "a": 0.05,
+   "b": 2.0,
+   "text": "متعوّد على الماراثون؟",
+   "size": 200,
+   "y": 420,
+   "from_": 1.5
+  },
+  {
+   "type": "sub",
+   "a": 2.03,
+   "b": 4.267,
+   "text": "أغلب شي ألعب مسافات طويلة،"
+  },
+  {
+   "type": "sub",
+   "a": 4.267,
+   "b": 5.333,
+   "text": "ماراثون ونص ماراثون"
+  },
+  {
+   "type": "bib",
+   "a": 2.15,
+   "b": 5.333,
+   "num": "213",
+   "line": "عدّاء مسافات طويلة"
+  },
+  {
+   "type": "sub",
+   "a": 5.363,
+   "b": 8.833,
+   "text": "لكن تغيير جميل، إن الواحد يشارك في سباقات المضمار"
+  },
+  {
+   "type": "slam",
+   "a": 8.833,
+   "b": 10.733,
+   "text": "المضمار غير",
+   "size": 300,
+   "y": 430,
+   "box": true,
+   "from_": 1.8
+  },
+  {
+   "type": "sub",
+   "a": 10.763,
+   "b": 12.813,
+   "text": "بس جميل جداً إن الواحد"
+  },
+  {
+   "type": "big",
+   "a": 12.863,
+   "b": 14.5,
+   "l1": "",
+   "l2": "ينوّع في الرياضة",
+   "hit": 12.913,
+   "y": 2400,
+   "s2": 220
+  },
+  {
+   "type": "sub",
+   "a": 16.05,
+   "b": 17.93,
+   "text": "قبل أن تجري في السباق،"
+  },
+  {
+   "type": "sub",
+   "a": 17.95,
+   "b": 21.0,
+   "text": "جهّز رقمك والتيشيرت، وتجري على طول"
+  },
+  {
+   "type": "end",
+   "a": 20.4,
+   "b": 99,
+   "l1": "نوّع رياضتك",
+   "l2": "جرّب المضمار"
+  }
+ ],
+ "duck_db": -13,
+ "drop": 0.0,
+ "total": 23.7
+}

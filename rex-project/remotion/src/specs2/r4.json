@@ -1,0 +1,277 @@
+{
+ "id": "r4",
+ "title": "من المضمار للمنصة",
+ "out_name": "REX_04_من_المضمار_للمنصة.mp4",
+ "grade": "eq=contrast=1.07:saturation=1.10:gamma=0.985,colorbalance=rs=0.012:bs=0.022:rh=0.022:bh=-0.012,vignette=angle=0.42",
+ "segments": [
+  {
+   "src": "root/root_04.mp4",
+   "in": 0.6,
+   "dur": 1.7
+  },
+  {
+   "src": "root/root_04.mp4",
+   "in": 6.2,
+   "dur": 2.0,
+   "speed": 0.5
+  },
+  {
+   "src": "root/root_04.mp4",
+   "in": 7.95,
+   "dur": 1.1
+  },
+  {
+   "src": "winners/winners_12.mp4",
+   "in": 1.4,
+   "dur": 1.0
+  },
+  {
+   "src": "winners/winners_10.mp4",
+   "in": 0.0,
+   "dur": 1.0
+  },
+  {
+   "src": "winners/winners_14.mp4",
+   "in": 0.5,
+   "dur": 1.0
+  },
+  {
+   "src": "winners/winners_21.mp4",
+   "in": 2.0,
+   "dur": 1.6,
+   "speed": 0.5
+  },
+  {
+   "src": "winners/winners_02.mp4",
+   "in": 0.3,
+   "dur": 1.0
+  },
+  {
+   "src": "winners/winners_15.mp4",
+   "in": 1.9,
+   "dur": 1.0
+  },
+  {
+   "src": "winners/winners_20.mp4",
+   "in": 0.0,
+   "dur": 1.6,
+   "speed": 0.5
+  },
+  {
+   "src": "winners/winners_22.mp4",
+   "in": 2.9,
+   "dur": 1.2
+  },
+  {
+   "src": "comments/comments_03.mp4",
+   "in": 26.42,
+   "dur": 3.466666666666667,
+   "zoom": [
+    1.25,
+    1.3
+   ],
+   "zy": 0.3,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "winners/winners_23.mp4",
+   "in": 0.0,
+   "dur": 1.6
+  },
+  {
+   "src": "root/coach.mp4",
+   "in": 0.3,
+   "dur": 4.733333333333333,
+   "audio": {
+    "speech": true,
+    "gain_db": 1,
+    "hp": 80
+   }
+  },
+  {
+   "src": "root/coach.mp4",
+   "in": 5.05,
+   "dur": 0.4666666666666667
+  },
+  {
+   "src": "winners/winners_24.mp4",
+   "in": 0.5,
+   "dur": 2.4
+  }
+ ],
+ "voice": [],
+ "sfx": [
+  {
+   "name": "bank:swish_2",
+   "t": 1.65,
+   "gain_db": -10
+  },
+  {
+   "name": "boom",
+   "t": 1.7,
+   "gain_db": -10,
+   "args": {
+    "len": 1.2,
+    "f0": 65
+   }
+  },
+  {
+   "name": "bank:hit_3",
+   "t": 4.8,
+   "gain_db": -12
+  },
+  {
+   "name": "bank:hit_4",
+   "t": 6.8,
+   "gain_db": -12
+  },
+  {
+   "name": "bank:hit_5",
+   "t": 9.4,
+   "gain_db": -12
+  },
+  {
+   "name": "bank:impact_5",
+   "t": 21.717,
+   "gain_db": -10
+  },
+  {
+   "name": "bank:impact_2",
+   "t": 24.15,
+   "gain_db": -9
+  }
+ ],
+ "music": [
+  {
+   "file": "music/r4.mp3",
+   "offset": 0.0,
+   "at": 0,
+   "gain_db": -2,
+   "fade_in": 0.05,
+   "fade_out": 1.2,
+   "env": [
+    [
+     0,
+     -2
+    ],
+    [
+     13.899999999999999,
+     -2
+    ],
+    [
+     14.2,
+     -10
+    ],
+    [
+     17.666666666666668,
+     -2
+    ],
+    [
+     19.266666666666666,
+     -10
+    ],
+    [
+     24.0,
+     0
+    ]
+   ]
+  }
+ ],
+ "ov": [
+  {
+   "type": "slam",
+   "a": 0.05,
+   "b": 1.7,
+   "text": "من المضمار",
+   "size": 260,
+   "y": 420,
+   "from_": 1.6
+  },
+  {
+   "type": "slam",
+   "a": 1.7,
+   "b": 4.8,
+   "text": "للمنصة",
+   "size": 300,
+   "y": 380,
+   "box": true,
+   "from_": 1.8
+  },
+  {
+   "type": "slam",
+   "a": 4.8,
+   "b": 6.8,
+   "text": "المركز الثالث",
+   "size": 200,
+   "y": 380
+  },
+  {
+   "type": "slam",
+   "a": 6.8,
+   "b": 9.4,
+   "text": "المركز الثاني",
+   "size": 200,
+   "y": 380
+  },
+  {
+   "type": "slam",
+   "a": 9.4,
+   "b": 14.2,
+   "text": "المركز الأول",
+   "size": 220,
+   "y": 380,
+   "box": true
+  },
+  {
+   "type": "sub",
+   "a": 14.25,
+   "b": 17.667,
+   "text": "كانت تجربة ممتازة، وأنصح اللي ما شارك يشارك"
+  },
+  {
+   "type": "bib",
+   "a": 14.35,
+   "b": 17.667,
+   "num": "287",
+   "line": "المركز الثالث"
+  },
+  {
+   "type": "sub",
+   "a": 19.367,
+   "b": 21.717,
+   "text": "تجربة الجري الرياضية، نخلّي الجميع"
+  },
+  {
+   "type": "slam",
+   "a": 21.717,
+   "b": 23.017,
+   "text": "يكون المركز الأول",
+   "size": 210,
+   "y": 420,
+   "box": true
+  },
+  {
+   "type": "slam",
+   "a": 23.017,
+   "b": 24.1,
+   "text": "وهذا مكانك",
+   "size": 300,
+   "y": 420,
+   "color": "#B1D135",
+   "from_": 1.8
+  },
+  {
+   "type": "end",
+   "a": 24.0,
+   "b": 99,
+   "cta": "سجّل الحين"
+  }
+ ],
+ "duck_db": -13,
+ "drop": 1.7,
+ "total": 26.866666666666667
+}
