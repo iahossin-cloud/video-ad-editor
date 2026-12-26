@@ -83,7 +83,7 @@ class B:
     def write(self):
         self.spec["total"] = self.t
         # speech-to-music balance (measured from stems: aim >= 12 dB under talk)
-        vd, dk = {"r1": (6, -18), "r2": (5, -17), "r3": (0, -13), "r4": (4, -17), "r5": (7, -19)}[self.spec["id"]]
+        vd, dk = {"r1": (6, -18), "r2": (5, -17), "r3": (0, -13), "r4": (4, -17), "r5": (7, -19), "r6": (5, -18)}[self.spec["id"]]
         self.spec["voice_db"], self.spec["duck_db"] = vd, dk
         os.makedirs(SPECS, exist_ok=True)
         p = os.path.join(SPECS, self.spec["id"] + ".json")
@@ -341,7 +341,49 @@ def r5():
     return b
 
 
+# ----------------------------------------------------------------- R6 -----
+def r6():
+    """«بكلام الصغار»: the kids sell it. 3 s rapid hook = question + the boy's punchline."""
+    b = B("r6", "REX_06_بكلام_الصغار.mp4", "بكلام الصغار")
+    B1, G2 = "comments/comments_01.mp4", "comments/comments_02.mp4"
+    sp = lambda g=2: {"speech": True, "gain_db": g, "hp": 100}
+    # HOOK: three 0.3 s flashes + «وتصير أقوى من الناس في العالم» on his face with jump-zooms
+    b.seg("h1", "kids/kids_09.mp4", 2.0, 0.3)
+    b.seg("h2", "kids/kids_11.mp4", 4.4, 0.3)
+    b.seg("h3", "crowd/crowd_01.mp4", 0.9, 0.3)
+    b.ov("slam", 0.0, b.end("h3") + 0.05, text="ليش تسجّل بطلك الصغير؟", size=170, y=1000, from_=1.3)
+    b.seg("h4", B1, 23.12, 1.23, audio=sp(), zoom=[1.45, 1.5], zy=0.3)
+    b.seg("h5", B1, 24.35, 1.30, audio=sp(), zoom=[1.8, 1.9], zy=0.28)
+    b.ov("big", b.start("h4") + 0.05, b.end("h5"), l1="وتصير أقوى", l2="من الناس في العالم", hit=b.at("h5", 24.62),
+         y=600, s1=170, s2=200)
+    b.fx("riser", 0.0, -20, args={"len": 0.9, "top": 6000})
+    b.fx("bank:pop_1", b.start("h4"), -16)
+    hook_end = b.t
+    # BODY — normal pace
+    b.seg("a", B1, 1.62, 3.05, audio=sp(), zoom=[1.3, 1.36], zy=0.32)
+    b.ov("tag", b.start("a") + 0.1, b.end("a") - 0.1, text="بكلامهم هم")
+    b.ov("sub", b.start("a") + 0.05, b.end("a"), text="أنا أجي هنا عشان أسوّي رياضة")
+    b.seg("g1", G2, 5.45, 1.55, audio=sp(3), zoom=[1.2, 1.24], zy=0.36)
+    b.ov("sub", b.start("g1") + 0.03, b.end("g1"), text="والسباق كان مرة ممتع")
+    b.seg("b2", B1, 11.12, 1.33, audio=sp(), zoom=[1.36, 1.4], zy=0.32)
+    b.seg("b3", B1, 12.85, 2.10, audio=sp(), zoom=[1.5, 1.54], zy=0.3)
+    b.ov("sub", b.start("b2") + 0.03, b.end("b3"), text="أنصح الجميع اللي ما جوا… يجون")
+    b.seg("g2", G2, 9.70, 3.20, audio=sp(3), zoom=[1.3, 1.36], zy=0.36)
+    b.ov("sub", b.start("g2") + 0.03, b.end("g2"), text="حتى لو ما تجيب من المراكز… عادي")
+    b.seg("m", "crowd/crowd_05.mp4", 4.4, 1.5, audio={"src": G2, "a_in": 12.88, "speech": True, "gain_db": 3, "hp": 100})
+    b.ov("big", b.start("m"), b.end("m") + 0.2, l1="تحصّل", l2="ميدالية", hit=b.start("m") + 0.55, y=2300, s1=150, s2=260)
+    b.fx("bank:ding_3", b.start("m") + 0.55, -18)
+    e0 = b.t
+    b.seg("z", "kids/kids_10.mp4", 1.0, 2.7, zoom=[1.0, 1.06])
+    b.ov("end", e0 - 0.05, 99, l1="الصغار جرّبوا", l2="دور بطلك", cta="سجّل بطلك الصغير")
+    b.fx("bank:impact_3", e0 + 0.6, -14)
+    b.spec["drop"] = 0.0
+    b.spec["prefer_entrance"] = 12.0
+    b.music(6, music_offset(6), gain=-4, env=[[0, 0], [hook_end - 0.1, 0], [hook_end + 0.2, -3], [e0, -3], [e0 + 0.3, 0]])
+    return b
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["r1", "r2", "r3", "r4", "r5"]
+    which = sys.argv[1:] or ["r1", "r2", "r3", "r4", "r5", "r6"]
     for w in which:
         globals()[w]().write()

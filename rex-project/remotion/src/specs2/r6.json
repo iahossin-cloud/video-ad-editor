@@ -1,0 +1,284 @@
+{
+ "id": "r6",
+ "title": "بكلام الصغار",
+ "out_name": "REX_06_بكلام_الصغار.mp4",
+ "grade": "eq=contrast=1.07:saturation=1.10:gamma=0.985,colorbalance=rs=0.012:bs=0.022:rh=0.022:bh=-0.012,vignette=angle=0.42",
+ "segments": [
+  {
+   "src": "kids/kids_09.mp4",
+   "in": 2.0,
+   "dur": 0.3
+  },
+  {
+   "src": "kids/kids_11.mp4",
+   "in": 4.4,
+   "dur": 0.3
+  },
+  {
+   "src": "crowd/crowd_01.mp4",
+   "in": 0.9,
+   "dur": 0.3
+  },
+  {
+   "src": "comments/comments_01.mp4",
+   "in": 23.12,
+   "dur": 1.2333333333333334,
+   "zoom": [
+    1.45,
+    1.5
+   ],
+   "zy": 0.3,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 100
+   }
+  },
+  {
+   "src": "comments/comments_01.mp4",
+   "in": 24.35,
+   "dur": 1.3,
+   "zoom": [
+    1.8,
+    1.9
+   ],
+   "zy": 0.28,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 100
+   }
+  },
+  {
+   "src": "comments/comments_01.mp4",
+   "in": 1.62,
+   "dur": 3.066666666666667,
+   "zoom": [
+    1.3,
+    1.36
+   ],
+   "zy": 0.32,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 100
+   }
+  },
+  {
+   "src": "comments/comments_02.mp4",
+   "in": 5.45,
+   "dur": 1.5333333333333334,
+   "zoom": [
+    1.2,
+    1.24
+   ],
+   "zy": 0.36,
+   "audio": {
+    "speech": true,
+    "gain_db": 3,
+    "hp": 100
+   }
+  },
+  {
+   "src": "comments/comments_01.mp4",
+   "in": 11.12,
+   "dur": 1.3333333333333333,
+   "zoom": [
+    1.36,
+    1.4
+   ],
+   "zy": 0.32,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 100
+   }
+  },
+  {
+   "src": "comments/comments_01.mp4",
+   "in": 12.85,
+   "dur": 2.1,
+   "zoom": [
+    1.5,
+    1.54
+   ],
+   "zy": 0.3,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 100
+   }
+  },
+  {
+   "src": "comments/comments_02.mp4",
+   "in": 9.7,
+   "dur": 3.2,
+   "zoom": [
+    1.3,
+    1.36
+   ],
+   "zy": 0.36,
+   "audio": {
+    "speech": true,
+    "gain_db": 3,
+    "hp": 100
+   }
+  },
+  {
+   "src": "crowd/crowd_05.mp4",
+   "in": 4.4,
+   "dur": 1.5,
+   "audio": {
+    "src": "comments/comments_02.mp4",
+    "a_in": 12.88,
+    "speech": true,
+    "gain_db": 3,
+    "hp": 100
+   }
+  },
+  {
+   "src": "kids/kids_10.mp4",
+   "in": 1.0,
+   "dur": 2.7,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  }
+ ],
+ "voice": [],
+ "sfx": [
+  {
+   "name": "riser",
+   "t": 0.0,
+   "gain_db": -20,
+   "args": {
+    "len": 0.9,
+    "top": 6000
+   }
+  },
+  {
+   "name": "bank:pop_1",
+   "t": 0.9,
+   "gain_db": -16
+  },
+  {
+   "name": "bank:ding_3",
+   "t": 15.217,
+   "gain_db": -18
+  },
+  {
+   "name": "bank:impact_3",
+   "t": 16.767,
+   "gain_db": -14
+  }
+ ],
+ "music": [
+  {
+   "file": "/tmp/claude-0/s/809004609554/scratchpad/rex2/src/music/r6.mp3",
+   "offset": 11.726,
+   "at": 0,
+   "gain_db": -4,
+   "fade_in": 0.05,
+   "fade_out": 1.2,
+   "env": [
+    [
+     0,
+     0
+    ],
+    [
+     3.333333333333333,
+     0
+    ],
+    [
+     3.6333333333333333,
+     -3
+    ],
+    [
+     16.166666666666668,
+     -3
+    ],
+    [
+     16.46666666666667,
+     0
+    ]
+   ]
+  }
+ ],
+ "ov": [
+  {
+   "type": "slam",
+   "a": 0.0,
+   "b": 0.95,
+   "text": "ليش تسجّل بطلك الصغير؟",
+   "size": 170,
+   "y": 1000,
+   "from_": 1.3
+  },
+  {
+   "type": "big",
+   "a": 0.95,
+   "b": 3.433,
+   "l1": "وتصير أقوى",
+   "l2": "من الناس في العالم",
+   "hit": 2.403,
+   "y": 600,
+   "s1": 170,
+   "s2": 200
+  },
+  {
+   "type": "tag",
+   "a": 3.533,
+   "b": 6.4,
+   "text": "بكلامهم هم"
+  },
+  {
+   "type": "sub",
+   "a": 3.483,
+   "b": 6.5,
+   "text": "أنا أجي هنا عشان أسوّي رياضة"
+  },
+  {
+   "type": "sub",
+   "a": 6.53,
+   "b": 8.033,
+   "text": "والسباق كان مرة ممتع"
+  },
+  {
+   "type": "sub",
+   "a": 8.063,
+   "b": 11.467,
+   "text": "أنصح الجميع اللي ما جوا… يجون"
+  },
+  {
+   "type": "sub",
+   "a": 11.497,
+   "b": 14.667,
+   "text": "حتى لو ما تجيب من المراكز… عادي"
+  },
+  {
+   "type": "big",
+   "a": 14.667,
+   "b": 16.367,
+   "l1": "تحصّل",
+   "l2": "ميدالية",
+   "hit": 15.216666666666667,
+   "y": 2300,
+   "s1": 150,
+   "s2": 260
+  },
+  {
+   "type": "end",
+   "a": 16.117,
+   "b": 99,
+   "l1": "الصغار جرّبوا",
+   "l2": "دور بطلك",
+   "cta": "سجّل بطلك الصغير"
+  }
+ ],
+ "duck_db": -18,
+ "drop": 0.0,
+ "prefer_entrance": 12.0,
+ "total": 18.866666666666667,
+ "voice_db": 5
+}

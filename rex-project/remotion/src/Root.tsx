@@ -17,6 +17,7 @@ import r2 from './specs2/r2.json';
 import r3 from './specs2/r3.json';
 import r4 from './specs2/r4.json';
 import r5 from './specs2/r5.json';
+import r6 from './specs2/r6.json';
 
 const c = {width: 2160, height: 3840, fps: FPS};
 export const Root: React.FC = () => <>
@@ -25,7 +26,7 @@ export const Root: React.FC = () => <>
   <Composition id="V3" component={V3} {...c} durationInFrames={totalFrames(v3)} />
   <Composition id="V4" component={V4} {...c} durationInFrames={totalFrames(v4)} />
   <Composition id="V5" component={V5} {...c} durationInFrames={totalFrames(v5)} />
-  {([['R1', r1], ['R2', r2], ['R3', r3], ['R4', r4], ['R5', r5]] as const).map(([id, sp]) =>
+  {([['R1', r1], ['R2', r2], ['R3', r3], ['R4', r4], ['R5', r5], ['R6', r6]] as const).map(([id, sp]) =>
     <Composition key={id} id={id} component={RV as never} width={2160} height={3840} fps={FPS2}
       durationInFrames={tf2(sp as never)} defaultProps={{spec: sp} as never} />)}
 </>;
