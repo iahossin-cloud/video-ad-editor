@@ -173,47 +173,43 @@ def r2():
     b = B("r2", "REX_02_الأخير_والفخور.mp4", "الأخير والفخور")
     LP = "root/last_place.mp4"
     sp = lambda: {"speech": True, "gain_db": 1, "hp": 80}
-    # hook: «تعتقدون إني زعلان عشان المركز الأخير؟ لا والله»
-    b.seg("p1", LP, 4.60, 2.25, audio=sp(), zoom=[1.18, 1.24], zy=0.28)
-    b.seg("p2", LP, 6.85, 0.50, audio=sp(), zoom=[1.42, 1.44], zy=0.26)
-    b.ov("slam", 0.05, b.end("p1"), text="المركز الأخير؟", size=230, y=420, from_=1.5)
-    b.ov("sub", b.at("p1", 4.66), b.end("p1"), text="تعتقدون إني زعلان عشان المركز الأخير؟")
-    b.ov("slam", b.start("p2"), b.end("p2") + 0.1, text="لا والله", size=300, y=2500, color="#B1D135", from_=1.6)
-    b.fx("bank:swish_5", 0.02, -12)
-    b.fx("bank:hit_2", b.start("p2"), -9)
-    # «هو مجرد المشاركة في هذا السباق» over the race, «يعتبر فوز» on him
-    b.seg("p3", "adults/adults_08.mp4", 2.0, 2.6, audio={"src": LP, "a_in": 7.75, "speech": True, "gain_db": 1, "hp": 80})
-    b.seg("p4", LP, 10.35, 1.10, audio=sp(), zoom=[1.2, 1.26], zy=0.28)
-    b.ov("sub", b.start("p3") + 0.05, b.end("p3"), text="هو مجرد المشاركة في هذا السباق")
-    b.ov("big", b.start("p4"), b.end("p4") + 0.25, l1="يعتبر", l2="فوز", hit=b.start("p4") + 0.55, y=2350, s1=150, s2=260)
-    b.fx("bank:air_1", b.start("p3") - 0.1, -13)
+    # hook: the scene from its start — «يس!… المركز الأخير!» then «تعتقدون إني زعلان…؟ لا والله…
+    # هو مجرد المشاركة في هذا السباق يعتبر فوز» in ONE unbroken take, slow push-in
+    b.seg("a", LP, 0.30, 11.15, audio=sp(), zoom=[1.0, 1.24], zy=0.3)
+    b.ov("slam", 0.1, b.at("a", 4.45), text="آخر واحد وصل خط النهاية", size=150, y=380, from_=1.4)
+    b.ov("slam", b.at("a", 1.35), b.at("a", 2.55), text="يس!", size=300, y=2450, color="#B1D135", from_=1.8)
+    b.ov("slam", b.at("a", 2.65), b.at("a", 4.3), text="المركز الأخير!", size=230, y=2450, color="#B1D135", from_=1.6)
+    b.ov("sub", b.at("a", 4.6), b.at("a", 6.85), text="تعتقدون إني زعلان عشان المركز الأخير؟")
+    b.ov("slam", b.at("a", 6.88), b.at("a", 7.6), text="لا والله", size=280, y=2450, color="#B1D135", from_=1.6)
+    b.ov("sub", b.at("a", 7.75), b.at("a", 10.3), text="هو مجرد المشاركة في هذا السباق")
+    b.ov("big", b.at("a", 10.3), b.end("a") + 0.2, l1="يعتبر", l2="فوز", hit=b.at("a", 10.75), y=2350, s1=150, s2=260)
+    b.fx("bank:pop_1", b.at("a", 1.35), -16)
     # «ولكن أنا ما جيت عشان آخذ المركز الأول، للأمانة»
-    b.seg("p5", LP, 13.78, 2.50, audio=sp(), zoom=[1.1, 1.16], zy=0.28)
-    b.ov("sub", b.start("p5") + 0.03, b.end("p5"), text="ولكن أنا ما جيت عشان آخذ المركز الأول، للأمانة")
-    # «جيت لدعم المبادرة هذه» over families
-    b.seg("p6", "root/root_01.mp4", 0.4, 2.2, audio={"src": LP, "a_in": 16.80, "speech": True, "gain_db": 1, "hp": 80})
-    b.ov("sub", b.start("p6") + 0.05, b.end("p6"), text="جيت لدعم المبادرة هذه")
-    b.fx("bank:air_3", b.start("p6") - 0.1, -13)
-    # «لكن فخور جداً إني شاركت في سباق يشاركوا فيه أهل صفوى وأهل المنطقة»
-    b.seg("p7", LP, 22.72, 2.98, audio=sp(), zoom=[1.18, 1.24], zy=0.28)
-    b.ov("sub", b.start("p7") + 0.03, b.end("p7"), text="لكن فخور جداً إني شاركت في سباق")
-    b.seg("p8", "crowd/crowd_05.mp4", 0.3, 1.25, audio={"src": LP, "a_in": 25.70, "speech": True, "gain_db": 1, "hp": 80})
-    b.seg("p9", "root/root_02.mp4", 0.3, 1.65, audio={"src": LP, "a_in": 26.95, "speech": True, "gain_db": 1, "hp": 80})
-    b.ov("sub", b.start("p8") + 0.05, b.end("p9"), text="يشاركوا فيه أهل صفوى وأهل المنطقة")
+    b.seg("b", LP, 13.78, 2.50, audio=sp(), zoom=[1.26, 1.28], zy=0.3)
+    b.ov("sub", b.start("b") + 0.03, b.end("b"), text="ولكن أنا ما جيت عشان آخذ المركز الأول، للأمانة")
+    # «جيت لدعم المبادرة هذه»
+    b.seg("c", LP, 16.72, 2.28, audio=sp(), zoom=[1.08, 1.1], zy=0.3)
+    b.ov("sub", b.start("c") + 0.03, b.end("c"), text="جيت لدعم المبادرة هذه")
+    # «لكن فخور جداً إني شاركت في سباق»
+    b.seg("d", LP, 22.72, 2.98, audio=sp(), zoom=[1.24, 1.28], zy=0.3)
+    b.ov("sub", b.start("d") + 0.03, b.end("d"), text="لكن فخور جداً إني شاركت في سباق")
+    # the one cutaway: «يشاركوا فيه أهل صفوى وأهل المنطقة» over three generations at the REX wall
+    b.seg("e", "root/root_02.mp4", 0.3, 2.9, audio={"src": LP, "a_in": 25.70, "speech": True, "gain_db": 1, "hp": 80},
+          zoom=[1.0, 1.05])
+    b.ov("sub", b.start("e") + 0.05, b.end("e"), text="يشاركوا فيه أهل صفوى وأهل المنطقة")
     # climax «نعم الأخير… ولكني فخور»
-    b.seg("p10", LP, 29.05, 2.40, audio=sp(), zoom=[1.2, 1.36], zy=0.27)
-    b.ov("big", b.start("p10") + 0.1, b.end("p10") + 0.3, l1="نعم الأخير...", l2="ولكني فخور",
-         hit=b.at("p10", 30.30), y=2350, s1=170, s2=240)
-    b.fx("swell", b.at("p10", 30.30) - 1.6, -16, args={"len": 1.6})
-    b.fx("bank:ding_2", b.at("p10", 30.30), -14)
+    b.seg("f", LP, 29.05, 2.40, audio=sp(), zoom=[1.14, 1.32], zy=0.28)
+    b.ov("big", b.start("f") + 0.1, b.end("f") + 0.3, l1="نعم الأخير...", l2="ولكني فخور",
+         hit=b.at("f", 30.30), y=2350, s1=170, s2=240)
+    b.fx("swell", b.at("f", 30.30) - 1.6, -16, args={"len": 1.6})
+    b.fx("bank:ding_2", b.at("f", 30.30), -14)
     # end
     e0 = b.t
-    b.seg("p12", "crowd/crowd_02.mp4", 0.4, 3.2, zoom=[1.0, 1.06])
+    b.seg("z", "crowd/crowd_02.mp4", 0.4, 3.2, zoom=[1.0, 1.06])
     b.ov("end", e0 - 0.05, 99, l1="المشاركة بحد ذاتها", l2="فوز")
     b.fx("bank:impact_2", e0 + 0.6, -9)
-    b.spec["drop"] = b.at("p10", 30.30)
-    b.music(2, music_offset(2), gain=-6, env=[[0, -5], [b.start("p10"), -3], [b.at("p10", 30.3), 0], [e0, 0]], fade_out=1.5)
-    b.spec["duck_db"] = -12
+    b.spec["drop"] = b.at("f", 30.30)
+    b.music(2, music_offset(2), gain=-6, env=[[0, -5], [b.start("f"), -3], [b.at("f", 30.3), 0], [e0, 0]], fade_out=1.5)
     return b
 
 
