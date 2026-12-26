@@ -2,7 +2,7 @@ import React from 'react';
 import {interpolate} from 'remotion';
 import {C, Center, Full, clamp, ease, easeIn, toAr, useFonts, useT} from './common';
 
-// V5 «سولاف» — emotional, no logo. Font: Aref Ruqaa, calligraphic reveal (ink wipe right→left).
+// V5 «سلاف» — emotional, no logo. Font: Aref Ruqaa, calligraphic reveal (ink wipe right→left).
 const F = 'Aref Ruqaa';
 const warm = '#FFF4E2';
 const sh = '0 4px 26px rgba(30,15,0,0.55), 0 1px 4px rgba(0,0,0,0.4)';
@@ -45,6 +45,7 @@ const Title: React.FC<{t: number}> = ({t}) => {
     <div style={{position: 'absolute', top: 790, left: 1080 - 300 * line, width: 600 * line, height: 4, background: warm, opacity: 0.8, borderRadius: 2}} />
     <Ink t={t} a={a + 1.2} b={21} y={800} size={130}>المركز الأول</Ink>
     <Ink t={t} a={a + 1.8} b={21} y={990} size={86} color="rgba(255,244,226,0.85)">{toAr(18)} ديسمبر {toAr(2026)}</Ink>
+    <Ink t={t} a={a + 2.0} b={21} y={2850} size={230} dur={1.1}>وهذي… بس البداية</Ink>
   </Full>;
 };
 
@@ -52,14 +53,14 @@ export const V5: React.FC = () => {
   useFonts([{family: F, file: 'ArefRuqaa-Regular.ttf', weight: '400'}, {family: F, file: 'ArefRuqaa-Bold.ttf', weight: '700'}]);
   const t = useT();
   return <Full>
-    <Ink t={t} a={0.15} b={1.6} y={1500} size={230}>كلهم ركضوا…</Ink>
-    <Ink t={t} a={1.72} b={3.2} y={1500} size={230}>…عشان يوصلون</Ink>
-    <Ink t={t} a={3.3} b={4.8} y={1500} size={260} color={C.white}>وسولاف…</Ink>
+    <Ink t={t} a={0.0} b={1.6} y={1500} size={270} dur={0.5}>كلهم ركضوا…</Ink>
+    <Ink t={t} a={1.66} b={3.2} y={1500} size={270} dur={0.55}>…عشان يوصلون</Ink>
+    <Ink t={t} a={3.28} b={4.8} y={1460} size={340} dur={0.6} color={C.white}>بس سلاف…</Ink>
     <Say t={t} a={4.85} b={6.62}>وش اسمش؟</Say>
     <Say t={t} a={6.64} b={7.07}>سلاف</Say>
     <Say t={t} a={7.08} b={9.75}>سلاف؟ أخذت المركز الأول</Say>
     <Ink t={t} a={10.3} b={12.55} y={2850} size={230}>وصلت أول…</Ink>
-    <Ink t={t} a={12.65} b={15.0} y={2850} size={230}>…بين يدين أبوها</Ink>
+    <Ink t={t} a={12.65} b={15.0} y={2850} size={210}>…وأبوها رفعها فوق الكل</Ink>
     <Title t={t} />
   </Full>;
 };
