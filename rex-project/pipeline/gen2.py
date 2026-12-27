@@ -466,7 +466,49 @@ def r7():
     return b
 
 
+# ----------------------------------------------------------------- R8 -----
+def r8():
+    """فريق التنظيم: everything that happens before you run — closes on the organizer talking to camera."""
+    b = B("r8", "REX_08_فريق_التنظيم.mp4", "فريق التنظيم")
+    # HOOK
+    b.seg("h1", "root/hype.mp4", 2.75, 0.8, audio={"gain_db": 2})
+    b.ov("slam", 0.0, b.end("h1"), text="قبل ما تركض", size=280, y=420, from_=2.0)
+    b.seg("h2", "root/root_05.mp4", 0.3, 0.9, snap=True)
+    b.ov("slam", b.start("h2"), b.end("h2"), text="فيه فريق", size=300, y=420)
+    b.seg("h3", "root/judges.mp4", 6.2, 1.1, snap=True)
+    b.ov("slam", b.start("h3"), b.end("h3"), text="اشتغل عشانك", size=260, y=420, box=True, from_=1.8)
+    b.fx("bank:swish_1", 0.0, -15)
+    b.fx("bank:hit_3", b.start("h2"), -15)
+    b.fx("bank:hit_4", b.start("h3"), -14)
+    drop = b.end("h3")
+    # THE TEAM, one word per cut
+    b.seg("m1", "root/judges.mp4", 3.0, 1.1, snap=True)
+    b.ov("slam", b.start("m1"), b.end("m1"), text="توقيت", size=320, y=420)
+    b.seg("m2", "kids/kids_13.mp4", 4.0, 1.0, snap=True)
+    b.ov("slam", b.start("m2"), b.end("m2"), text="تنظيم", size=320, y=420)
+    b.seg("m3", "root/root_01.mp4", 3.4, 1.0, snap=True)
+    b.ov("slam", b.start("m3"), b.end("m3"), text="أجواء", size=320, y=420)
+    b.seg("m4", "winners/winners_16.mp4", 1.0, 2.2, speed=0.5, zoom=[1.0, 1.06], zy=0.4)
+    b.ov("slam", b.start("m4"), b.end("m4"), text="وتتويج", size=330, y=380, color="#B1D135", from_=2.0)
+    b.fx("boom", drop, -10, args={"len": 1.3, "f0": 70})
+    for n, k in zip(("m2", "m3"), ("hit_3", "hit_5")):
+        b.fx("bank:" + k, b.start(n), -16)
+    b.fx("bank:impact_4", b.start("m4"), -15)
+    # CLOSE on her: «قبل أن تجري في السباق، جهّز رقمك والتيشيرت، وتجري على طول»
+    b.seg("rc", "root/reception.mov", 0.05, 7.0, freeze=1.6, audio={"speech": True, "gain_db": 1, "hp": 90})
+    b.ov("tag", b.start("rc") + 0.1, b.at("rc", 1.98), text="من فريق التنظيم")
+    b.ov("sub", b.start("rc") + 0.05, b.at("rc", 1.98), text="قبل أن تجري في السباق")
+    b.ov("sub", b.at("rc", 2.0), b.at("rc", 4.4), text="جهّز رقمك والتيشيرت وتجري على طول")
+    b.ov("end", b.at("rc", 4.45), 99, l1="جهّز نفسك", l2="ونشوفك بالمضمار", cta="سجّل الحين")
+    b.fx("bank:impact_2", b.at("rc", 4.6), -14)
+    b.music(8, music_offset(8), gain=-3, env=[[0, -2], [drop - 0.3, -2], [drop, 0], [b.start("rc"), -9],
+                                             [b.at("rc", 4.45), -9], [b.at("rc", 4.7), 0]], fade_out=1.4)
+    b.spec["drop"] = drop
+    b.spec["prefer_entrance"] = 17.2
+    return b
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["r1", "r2", "r3", "r4", "r5", "r6", "r7"]
+    which = sys.argv[1:] or ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"]
     for w in which:
         globals()[w]().write()
