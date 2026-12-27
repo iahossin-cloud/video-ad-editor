@@ -196,7 +196,7 @@ const End: React.FC<{t: number; it: Item}> = ({t, it}) => {
   return <AbsoluteFill>
     <AbsoluteFill style={{background: `linear-gradient(170deg, rgba(21,18,46,${bg * 0.85}) 0%, rgba(21,18,46,${bg}) 50%, rgba(46,49,145,${bg}) 100%)`}} />
     <Center y={l2 ? 760 : 1050}>
-      {l1 && <div style={{...el(0), fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1.2, whiteSpace: 'nowrap'}}>{toAr(l1)}</div>}
+      {l1 && <div style={{...el(0), fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1.2, paddingBottom: 40, whiteSpace: 'nowrap'}}>{toAr(l1)}</div>}
       {l2 && <div style={{...el(0.15), fontFamily: F, fontWeight: 700, fontSize: 200, color: C.ink, background: C.lime,
         ...LIME_BOX, borderRadius: 32, marginTop: 14, whiteSpace: 'nowrap'}}>{toAr(l2)}</div>}
       <Img src={staticFile('rex_logo_cut.png')} style={{width: 900, marginTop: l2 ? 150 : 0, transform: `scale(${ls})`, opacity: lo}} />
@@ -264,7 +264,12 @@ export const totalFrames = (spec: {segments: {dur: number}[]}) =>
 export const RV: React.FC<{spec: {ov: Item[]}}> = ({spec}) => {
   useFonts();
   const t = useCurrentFrame() / FPS;
+  // small white logo, top right, for the whole reel; it gives way to the full logo on the end screen
+  const endAt = Math.min(...spec.ov.filter((it) => it.type === 'end').map((it) => it.a), 1e9);
+  const wm = interpolate(t, [endAt - 0.05, endAt + 0.25], [0.9, 0], clamp);
   return <AbsoluteFill style={{fontFamily: F}}>
     {spec.ov.map((it, i) => { const K = MAP[it.type]; return K ? <K key={i} t={t} it={it} /> : null; })}
+    {wm > 0 && <Img src={staticFile('rex_logo_white.png')} style={{position: 'absolute', top: 215, right: 110, width: 400,
+      opacity: wm, filter: 'drop-shadow(0 4px 14px rgba(0,0,0,0.25))'}} />}
   </AbsoluteFill>;
 };
