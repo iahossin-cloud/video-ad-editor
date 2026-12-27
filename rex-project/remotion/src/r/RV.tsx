@@ -12,6 +12,8 @@ export const C = {
   purple: '#90278E', indigo: '#2E3191', lime: '#B1D135', green: '#009345',
   grey: '#E4E4E3', ink: '#15122E', white: '#FFFFFF',
 };
+// green highlight: room under the baseline for Arabic lower dots
+const LIME_BOX: React.CSSProperties = {padding: '0.06em 0.3em 0.26em', lineHeight: 1.42};
 const shadow = '0 14px 40px rgba(0,0,0,0.45), 0 4px 10px rgba(0,0,0,0.35)';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -52,8 +54,8 @@ const Slam: React.FC<{t: number; it: Item}> = ({t, it}) => {
   const o = interpolate(t, [a, a + 0.07], [0, 1], clamp);
   const k = interpolate(t, [b - 0.18, b], [0, 1], {...clamp, easing: easeIn});
   const outT = out === 'up' ? `translateY(${-k * 260}px)` : out === 'zoom' ? `scale(${1 + k * 0.6})` : '';
-  const boxed = box ? {background: box === true ? C.lime : box, color: C.ink, padding: `0 ${size * 0.28}px ${size * 0.14}px`,
-    borderRadius: size * 0.14, textShadow: 'none', boxShadow: '0 20px 60px rgba(0,0,0,0.4)', lineHeight: 1.3} : {};
+  const boxed = box ? {background: box === true ? C.lime : box, color: C.ink, ...LIME_BOX,
+    borderRadius: size * 0.14, textShadow: 'none', boxShadow: '0 20px 60px rgba(0,0,0,0.4)'} : {};
   return <Center y={y}>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: size, color, lineHeight: 1.08, textShadow: shadow,
       transform: `scale(${sc}) ${outT}`, opacity: o * (1 - k), whiteSpace: 'nowrap', ...boxed}}>{toAr(text)}</div>
@@ -108,8 +110,8 @@ const Big: React.FC<{t: number; it: Item}> = ({t, it}) => {
   return <Center y={y} style={{opacity: o}}>
     {l1 && <div style={{fontFamily: F, fontWeight: 700, fontSize: s1, color: C.white, textShadow: '0 8px 30px rgba(0,0,0,0.5)',
       transform: `translateY(${interpolate(t, [a, a + 0.3], [40, 0], {...clamp, easing: ease})}px)`, whiteSpace: 'nowrap'}}>{toAr(l1)}</div>}
-    <div style={{fontFamily: F, fontWeight: 700, fontSize: s2, color: C.ink, background: C.lime, padding: '0 60px 30px',
-      borderRadius: 30, marginTop: 20, transform: `scale(${k})`, lineHeight: 1.3, whiteSpace: 'nowrap',
+    <div style={{fontFamily: F, fontWeight: 700, fontSize: s2, color: C.ink, background: C.lime, ...LIME_BOX,
+      borderRadius: 30, marginTop: 20, transform: `scale(${k})`, whiteSpace: 'nowrap',
       boxShadow: '0 20px 60px rgba(0,0,0,0.4)'}}>{toAr(l2)}</div>
   </Center>;
 };
@@ -129,7 +131,7 @@ const Chips: React.FC<{t: number; it: Item}> = ({t, it}) => {
         opacity: 1 - fly}}>
         <div style={{fontFamily: F, fontWeight: 700, fontSize: 130, color: C.ink, background: 'rgba(255,255,255,0.94)',
           padding: '4px 64px 30px', borderRadius: 30, whiteSpace: 'nowrap', boxShadow: '0 18px 50px rgba(0,0,0,0.4)',
-          opacity: 1 - st * 0.35}}>«{c.text}»</div>
+          opacity: 1 - st * 0.35}}>{c.text}</div>
         <div style={{position: 'absolute', left: -30, right: -30, top: '50%', height: 22, marginTop: -6, background: C.lime,
           borderRadius: 11, transformOrigin: 'right center', transform: `scaleX(${st}) rotate(${-rot}deg)`,
           boxShadow: '0 6px 16px rgba(0,0,0,0.35)'}} />
@@ -175,8 +177,8 @@ const TopCta: React.FC<{t: number; it: Item}> = ({t, it}) => {
   return <Center y={y} style={{opacity: o}}>
     <div style={{fontFamily: F, fontWeight: 700, fontSize: 190, color: C.white, textShadow: shadow, whiteSpace: 'nowrap',
       transform: `translateY(${interpolate(t, [a, a + 0.35], [50, 0], {...clamp, easing: ease})}px)`}}>{toAr(l1)}</div>
-    {l2 && <div style={{fontFamily: F, fontWeight: 700, fontSize: 230, color: C.ink, background: C.lime, padding: '0 66px 32px',
-      borderRadius: 32, marginTop: 24, lineHeight: 1.3, transform: `scale(${k2})`, whiteSpace: 'nowrap',
+    {l2 && <div style={{fontFamily: F, fontWeight: 700, fontSize: 230, color: C.ink, background: C.lime, ...LIME_BOX,
+      borderRadius: 32, marginTop: 24, transform: `scale(${k2})`, whiteSpace: 'nowrap',
       boxShadow: '0 20px 60px rgba(0,0,0,0.4)'}}>{toAr(l2)}</div>}
   </Center>;
 };
@@ -196,7 +198,7 @@ const End: React.FC<{t: number; it: Item}> = ({t, it}) => {
     <Center y={l2 ? 760 : 1050}>
       {l1 && <div style={{...el(0), fontFamily: F, fontWeight: 700, fontSize: 170, color: C.white, lineHeight: 1.2, whiteSpace: 'nowrap'}}>{toAr(l1)}</div>}
       {l2 && <div style={{...el(0.15), fontFamily: F, fontWeight: 700, fontSize: 200, color: C.ink, background: C.lime,
-        padding: '0 64px 32px', borderRadius: 32, lineHeight: 1.3, marginTop: 14, whiteSpace: 'nowrap'}}>{toAr(l2)}</div>}
+        ...LIME_BOX, borderRadius: 32, marginTop: 14, whiteSpace: 'nowrap'}}>{toAr(l2)}</div>}
       <Img src={staticFile('rex_logo_cut.png')} style={{width: 900, marginTop: l2 ? 150 : 0, transform: `scale(${ls})`, opacity: lo}} />
       <div style={{...el(l2 ? 0.75 : 0.35), fontFamily: F, fontWeight: 700, fontSize: 200, color: C.lime, marginTop: 110, lineHeight: 1.1}}>{cta}</div>
       <div style={{...el(l2 ? 0.9 : 0.5), fontFamily: F, fontWeight: 700, fontSize: 112, color: C.white, marginTop: 40, direction: 'ltr', letterSpacing: 2}}>www.sport-rex.com</div>
@@ -231,13 +233,30 @@ const Bib: React.FC<{t: number; it: Item}> = ({t, it}) => {
       <div style={{padding: '10px 40px 34px', direction: 'rtl', textAlign: 'center'}}>
         <div style={{fontFamily: F, fontWeight: 700, fontSize: 230, color: C.ink, lineHeight: 1.05, direction: 'ltr'}}>{num}</div>
         <div style={{display: 'inline-block', marginTop: 14, background: C.lime, color: C.ink, fontFamily: F, fontWeight: 700,
-          fontSize: 62, padding: '6px 36px 14px', borderRadius: 18, whiteSpace: 'nowrap'}}>{line}</div>
+          fontSize: 62, ...LIME_BOX, borderRadius: 18, whiteSpace: 'nowrap'}}>{line}</div>
       </div>
     </div>
   </div>;
 };
 
-const MAP: Record<string, React.FC<{t: number; it: Item}>> = {slam: Slam, bar: Bar, sub: Sub, big: Big, chips: Chips, tag: Tag, top: TopCta, end: End, bib: Bib};
+
+/** name tag that hangs above a person's head: name + small bib pill + pointer */
+const Name: React.FC<{t: number; it: Item}> = ({t, it}) => {
+  const {a, b, name, num, y = 700, size = 150, x = 0} = it;
+  const o = life(t, a, b, 0.25, 0.25);
+  if (o <= 0) return null;
+  const k = interpolate(sp(t, a, {damping: 14, mass: 0.6, stiffness: 200}), [0, 1], [0.6, 1]);
+  return <Center y={y} style={{opacity: o, transform: `translateX(${x}px) scale(${k})`, transformOrigin: 'center bottom'}}>
+    <div style={{fontFamily: F, fontWeight: 700, fontSize: size, color: C.white, textShadow: shadow, lineHeight: 1.25,
+      whiteSpace: 'nowrap'}}>{name}</div>
+    {num && <div style={{fontFamily: F, fontWeight: 700, fontSize: size * 0.5, color: C.ink, background: C.lime,
+      ...LIME_BOX, borderRadius: 18, marginTop: 6, direction: 'ltr', boxShadow: '0 10px 30px rgba(0,0,0,0.35)'}}>{num}</div>}
+    <div style={{width: 0, height: 0, marginTop: 14, borderLeft: '30px solid transparent', borderRight: '30px solid transparent',
+      borderTop: `34px solid ${C.lime}`, filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.35))'}} />
+  </Center>;
+};
+
+const MAP: Record<string, React.FC<{t: number; it: Item}>> = {slam: Slam, bar: Bar, sub: Sub, big: Big, chips: Chips, tag: Tag, top: TopCta, end: End, bib: Bib, name: Name};
 
 export const totalFrames = (spec: {segments: {dur: number}[]}) =>
   Math.round(spec.segments.reduce((a, s) => a + s.dur, 0) * FPS);

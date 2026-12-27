@@ -82,13 +82,29 @@ class B:
 
     def write(self):
         self.spec["total"] = self.t
+        for it in self.spec["ov"]:          # user caption rules (round-2 final pass)
+            for k in ("text", "l1", "l2", "cta", "line"):
+                if isinstance(it.get(k), str):
+                    it[k] = clean(it[k])
+            if it.get("items"):
+                for c in it["items"]:
+                    c["text"] = clean(c["text"])
         # speech-to-music balance (measured from stems: aim >= 12 dB under talk)
-        vd, dk = {"r1": (6, -18), "r2": (5, -17), "r3": (0, -13), "r4": (4, -17), "r5": (7, -19), "r6": (5, -18)}[self.spec["id"]]
+        vd, dk = {"r1": (6, -18), "r2": (5, -17), "r3": (0, -13), "r4": (4, -17), "r5": (7, -19), "r6": (5, -18)}.get(self.spec["id"], (5, -18))
         self.spec["voice_db"], self.spec["duck_db"] = vd, dk
         os.makedirs(SPECS, exist_ok=True)
         p = os.path.join(SPECS, self.spec["id"] + ".json")
         json.dump(self.spec, open(p, "w"), ensure_ascii=False, indent=1)
         print(self.spec["id"], f"{self.t:.2f}s", len(self.spec["segments"]), "segments ->", p)
+
+
+def clean(x):
+    """no ، ' : or quote marks; event name written REx; هني -> هنا"""
+    import re
+    x = x.replace("ريكس", "REx")
+    x = re.sub(r"(?<![\u0600-\u06FF])هني(?![\u0600-\u06FF])", "هنا", x)
+    x = re.sub(r"[،,:'\"«»“”‘’]", "", x)
+    return re.sub(r"\s+", " ", x).strip()
 
 
 def music_offset(n, default=0.0):
@@ -196,7 +212,7 @@ def r2():
     b.seg("d", LP, 22.72, 2.98, audio=sp(), zoom=[1.24, 1.28], zy=0.3)
     b.ov("sub", b.start("d") + 0.03, b.end("d"), text="لكن فخور جداً إني شاركت في سباق")
     # the one cutaway: «يشاركوا فيه أهل صفوى وأهل المنطقة» over three generations at the REX wall
-    b.seg("e", "root/root_02.mp4", 0.3, 2.9, audio={"src": LP, "a_in": 25.70, "speech": True, "gain_db": 1, "hp": 80},
+    b.seg("e", "adults/adults_07.mp4", 3.25, 2.9, audio={"src": LP, "a_in": 25.70, "speech": True, "gain_db": 1, "hp": 80},
           zoom=[1.0, 1.05])
     b.ov("sub", b.start("e") + 0.05, b.end("e"), text="يشاركوا فيه أهل صفوى وأهل المنطقة")
     # climax «نعم الأخير… ولكني فخور»
@@ -218,79 +234,92 @@ def r2():
 # ----------------------------------------------------------------- R3 -----
 def r3():
     b = B("r3", "REX_03_جاهزين.mp4", "جاهزين")
-    b.seg("h", "root/hype.mp4", 0.55, 4.25, audio={"speech": True, "gain_db": 3})
-    b.ov("tag", 0.05, 4.0, text="ارفع الصوت", speaker=True)
-    b.ov("slam", b.at("h", 1.45), b.at("h", 2.9), text="جاهزين؟", size=380, y=1350, from_=2.0)
-    b.ov("slam", b.at("h", 3.95), b.end("h"), text="جاهزين؟!", size=420, y=1350, color="#B1D135", from_=2.2)
+    HY = "root/hype.mp4"
+    # OPEN: crowd roar + three quick flashes of the line-up, then the one «جاهزين؟»
+    b.seg("f1", "kids/kids_13.mp4", 5.55, 0.4, audio={"src": HY, "a_in": 0.55, "gain_db": 3})
+    b.seg("f2", "kids/kids_08.mp4", 3.0, 0.4, audio={"src": HY, "a_in": 0.95, "gain_db": 3})
+    b.ov("tag", 0.05, 1.9, text="ارفع الصوت", speaker=True)
+    b.seg("h", HY, 1.35, 2.05, audio={"speech": True, "gain_db": 3})
+    b.ov("slam", b.at("h", 1.5), b.end("h"), text="جاهزين؟", size=430, y=1350, color="#B1D135", from_=2.3)
     drop = b.end("h")
     b.seg("k1", "kids/kids_18.mp4", 4.0, 1.1, snap=True)
     b.seg("k2", "kids/kids_13.mp4", 3.3, 1.0, snap=True)
-    b.seg("k3", "kids/kids_08.mp4", 2.5, 1.0, snap=True)
-    b.ov("slam", b.start("k2"), b.end("k3"), text="استعد...", size=260, y=520)
-    b.seg("k4", "kids/kids_12.mp4", 0.2, 1.6, snap=True)
-    b.ov("slam", b.start("k4"), b.end("k4"), text="انطلق!", size=420, y=700, color="#B1D135", from_=2.4, out="zoom")
+    b.ov("slam", b.start("k1") + 0.1, b.end("k2"), text="استعد", size=260, y=520)
+    # the real start: «بكل قوتهم» lands on the burst off the line
+    b.seg("k4", "kids/kids_12.mp4", 0.0, 1.7, snap=True)
+    b.ov("slam", b.start("k4"), b.end("k4"), text="بكل قوتهم", size=330, y=640, color="#B1D135", from_=2.4, out="zoom")
     b.seg("k5", "kids/kids_14.mp4", 15.2, 1.4, snap=True)
     b.seg("k6", "kids/kids_21.mp4", 4.5, 1.2, snap=True)
-    b.ov("slam", b.start("k5"), b.end("k6"), text="بكل قوتهم", size=250, y=480, out="up")
     b.seg("k7", "kids/kids_21.mp4", 8.5, 1.4, snap=True)
-    b.seg("k8", "crowd/crowd_03.mp4", 2.4, 1.5, snap=True)
-    b.seg("k9", "crowd/crowd_04.mp4", 5.5, 1.5, snap=True)
-    b.seg("k10", "root/root_07.mp4", 0.15, 1.5, snap=True)
-    b.ov("big", b.start("k8"), b.end("k10"), l1="ويرجعون", l2="بميدالية", hit=b.start("k8") + 0.5, y=380)
-    b.seg("k11", "winners/winners_15.mp4", 1.8, 2.2, speed=0.5, snap=True)
-    b.ov("slam", b.start("k11") + 0.2, b.end("k11"), text="وأبطال على المنصة", size=200, y=420)
+    b.seg("k9", "crowd/crowd_04.mp4", 5.5, 2.0, snap=True)
+    b.seg("k10", "root/root_07.mp4", 0.15, 2.0, snap=True)
+    b.ov("big", b.start("k9"), b.end("k10"), l1="ويرجعون", l2="بميدالية", hit=b.start("k9") + 0.5, y=380)
+    # CLOSE: the joy, in slow motion (30 fps source -> motion-interpolated)
+    b.seg("joy", "crowd/crowd_01.mp4", 0.0, 3.0, speed=0.5, interp=True, zoom=[1.04, 1.12], zy=0.4)
     e0 = b.t
-    b.seg("k12", "root/root_06.mp4", 0.0, 3.0, zoom=[1.0, 1.06])
-    b.ov("end", e0 - 0.35, 99, l1="تجربة", l2="ما ينساها", cta="سجّل بطلك الصغير")
-    b.fx("bank:pop_2", b.at("h", 1.45), -14)
+    # separate end screen (opaque brand card, nothing of the footage behind it)
+    b.seg("z", "crowd/crowd_01.mp4", 1.5, 3.0, vf="lutyuv=y=16:u=128:v=128")
+    b.ov("end", e0, 99, l1="تجربة جري", l2="ما ينساها", cta="سجّل بطلك الصغير", bgTo=1.0)
+    b.fx("bank:pop_2", b.at("h", 1.5), -14)
     b.fx("boom", drop, -9, args={"len": 1.4, "f0": 80})
-    b.fx("bank:tick_5", b.start("k2"), -12)
-    b.fx("bank:swish_7", b.start("k4"), -10)
-    b.fx("bank:clink_2", b.start("k8") + 0.5, -12)
-    b.fx("bank:swish_9", b.start("k11"), -12)
-    b.fx("bank:impact_4", e0 - 0.2, -9)
-    b.music(3, music_offset(3), gain=-2, env=[[0, -11], [drop - 0.4, -10], [drop, 0]])
+    b.fx("bank:swish_1", 0.0, -16)
+    b.fx("bank:swish_7", b.start("k4") - 0.05, -11)
+    b.fx("bank:clink_2", b.start("k9") + 0.5, -12)
+    b.fx("bank:impact_4", e0 + 0.15, -12)
+    b.music(3, music_offset(3), gain=-2, env=[[0, -11], [drop - 0.4, -10], [drop, 0], [b.start("joy"), -1], [e0, 0]])
     b.spec["drop"] = drop
     return b
 
 
 # ----------------------------------------------------------------- R4 -----
 def r4():
+    """story: (flash-forward hook, kept) track -> effort -> one runner's two races -> 3·2·1 -> the coach steps up."""
     b = B("r4", "REX_04_من_المضمار_للمنصة.mp4", "من المضمار للمنصة")
+    # HOOK — opening slow-motion scene kept exactly as approved
     b.seg("a", "root/root_04.mp4", 0.6, 1.7, snap=True)
-    b.ov("slam", 0.05, b.end("a"), text="من المضمار", size=260, y=420, from_=1.6)
+    b.ov("slam", 0.05, b.end("a"), text="كل منصة", size=280, y=420, from_=1.6)
     b.seg("b", "root/root_04.mp4", 6.2, 2.0, speed=0.5)
     b.seg("c", "root/root_04.mp4", 7.95, 1.1, snap=True)
-    b.ov("slam", b.start("b"), b.end("c"), text="للمنصة", size=300, y=380, box=True, from_=1.8)
+    b.ov("slam", b.start("b"), b.end("c"), text="بدايتها مضمار", size=250, y=400, box=True, from_=1.8)
     b.fx("bank:swish_2", b.start("b") - 0.05, -14)
     b.fx("boom", b.start("b"), -13, args={"len": 1.2, "f0": 65})
-    m = [("m1", "winners/winners_12.mp4", 1.4, 1.0, 1), ("m2", "winners/winners_10.mp4", 0.0, 1.0, 1),
-         ("m3", "winners/winners_14.mp4", 0.5, 1.0, 1), ("m4", "winners/winners_21.mp4", 2.0, 1.6, 0.5),
-         ("m5", "winners/winners_02.mp4", 0.3, 1.0, 1), ("m7", "winners/winners_27.mp4", 0.3, 1.4, 1), ("m8", "winners/winners_22.mp4", 2.9, 1.2, 1)]
-    for n, s, a, d, spd in m:
-        b.seg(n, s, a, d, speed=spd, snap=True)
-    b.ov("slam", b.start("m1"), b.end("m2"), text="المركز الثالث", size=200, y=380)
-    b.ov("slam", b.start("m3"), b.end("m4"), text="المركز الثاني", size=200, y=380)
-    b.ov("slam", b.start("m5"), b.end("m8"), text="المركز الأول", size=220, y=380, box=True)
-    for n, k in zip(("m1", "m3", "m5"), ("hit_3", "hit_4", "hit_5")):
+    # THE TRACK — rising effort, one word per cut
+    b.seg("t1", "adults/adults_06.mp4", 0.5, 1.2, snap=True)
+    b.ov("slam", b.start("t1"), b.end("t1"), text="تركض", size=300, y=300)
+    b.seg("t2", "adults/adults_09.mp4", 6.9, 1.2, snap=True)
+    b.ov("slam", b.start("t2"), b.end("t2"), text="تتعب", size=300, y=300)
+    b.seg("t3", "adults/adults_03.mp4", 0.3, 1.1, snap=True)
+    b.ov("slam", b.start("t3"), b.end("t3"), text="وتكمّل", size=320, y=300, color="#B1D135")
+    for n in ("t1", "t2", "t3"):
+        b.fx("bank:hit_3", b.start(n), -18)
+    # ONE RUNNER, TWO RACES (#287): his words, then him on the 3rd step
+    sp = {"speech": True, "gain_db": 2, "hp": 90}
+    b.seg("v", "comments/comments_03.mp4", 20.95, 4.70, audio=dict(sp), zoom=[1.22, 1.3], zy=0.3)
+    b.ov("sub", b.start("v") + 0.05, b.at("v", 23.93), text="في السباق الأول وحصلت المركز الثاني")
+    b.ov("sub", b.at("v", 23.95), b.end("v"), text="فهذا السباق حصلت المركز الثالث")
+    b.seg("p", "winners/winners_18.mp4", 0.2, 1.8, speed=0.5)
+    b.ov("bib", b.start("p") + 0.1, b.end("p"), num="287", line="سباقين ومنصتين")
+    # 3 · 2 · 1 — the podium climbs with the beat
+    b.seg("m3", "winners/winners_12.mp4", 1.4, 1.0, snap=True)
+    b.ov("slam", b.start("m3"), b.end("m3"), text="الثالث", size=280, y=260)
+    b.seg("m2", "winners/winners_14.mp4", 0.5, 1.0, snap=True)
+    b.ov("slam", b.start("m2"), b.end("m2"), text="الثاني", size=300, y=260)
+    b.seg("m1", "winners/winners_08.mp4", 0.0, 1.6, speed=0.5, snap=True)
+    b.ov("slam", b.start("m1"), b.end("m1"), text="الأول", size=320, y=230, color="#B1D135")
+    for n, k in zip(("m3", "m2", "m1"), ("hit_3", "hit_4", "hit_5")):
         b.fx("bank:" + k, b.start(n), -15)
-    # testimonial (#287)
-    b.seg("t", "comments/comments_03.mp4", 26.42, 3.45, audio={"speech": True, "gain_db": 2, "hp": 90}, zoom=[1.25, 1.3], zy=0.3)
-    b.ov("sub", b.start("t") + 0.05, b.end("t"), text="كانت تجربة ممتازة، وأنصح اللي ما شارك يشارك")
-    b.ov("bib", b.start("t") + 0.15, b.end("t"), num="287", line="المركز الثالث")
-    b.seg("g", "winners/winners_23.mp4", 0.0, 1.6, snap=True)
-    # coach steps up to 1st
+    # ARRIVAL — the coach steps onto the 1st place
     b.seg("co", "root/coach.mp4", 0.30, 4.75, audio={"speech": True, "gain_db": 1, "hp": 80})
-    b.ov("sub", b.at("co", 0.4), b.at("co", 2.75), text="تجربة الجري الرياضية، نخلّي الجميع")
+    b.ov("sub", b.at("co", 0.4), b.at("co", 2.75), text="تجربة الجري الرياضية نخلّي الجميع")
     b.ov("slam", b.at("co", 2.75), b.at("co", 4.05), text="يكون المركز الأول", size=210, y=420, box=True)
     b.ov("slam", b.at("co", 4.05), b.end("co") + 0.1, text="وهذا مكانك", size=300, y=420, color="#B1D135", from_=1.8)
     b.fx("bank:impact_5", b.at("co", 2.75), -19)
     e0 = b.t
     b.seg("z", "root/coach.mp4", 5.05, 0.45)
-    b.seg("z2", "winners/winners_24.mp4", 0.5, 2.4)
-    b.ov("end", e0, 99, cta="سجّل الحين")
+    b.seg("z2", "winners/winners_24.mp4", 0.5, 1.9)
+    b.ov("end", e0, 99, l1="المنصة", l2="تنتظرك", cta="سجّل الحين")
     b.fx("bank:impact_2", e0 + 0.15, -13)
-    b.music(4, music_offset(4), gain=-2, env=[[0, -2], [b.start("t") - 0.3, -2], [b.start("t"), -10], [b.start("g"), -2],
+    b.music(4, music_offset(4), gain=-2, env=[[0, -2], [b.start("v") - 0.3, -2], [b.start("v"), -10], [b.start("p"), -2],
                                              [b.start("co"), -10], [e0, 0]])
     b.spec["drop"] = b.start("b")
     return b
@@ -302,14 +331,14 @@ def r5():
     C4 = "comments/comments_04.mp4"
     sp = {"speech": True, "gain_db": 2, "hp": 90}
     b.seg("a", "adults/adults_07.mp4", 0.85, 1.0)
-    b.ov("slam", 0.05, b.end("a") + 0.7, text="متعوّد على الماراثون؟", size=200, y=420, from_=1.5)
+    b.ov("top", 0.0, b.end("a") + 0.75, l1="خلف كل رقم", l2="عدّاء وحكاية", hit=0.45, y=330)
     b.fx("bank:swish_11", 0.0, -15)
     # «أغلب شي ألعب مسافات طويلة… ماراثون ونص ماراثون»
     b.seg("c1", C4, 31.10, 2.25, audio=dict(sp), zoom=[1.3, 1.35], zy=0.25)
     b.seg("c2", C4, 34.10, 1.05, audio=dict(sp), zoom=[1.45, 1.48], zy=0.23)
     b.ov("sub", b.start("c1") + 0.03, b.end("c1"), text="أغلب شي ألعب مسافات طويلة،")
     b.ov("sub", b.start("c2"), b.end("c2"), text="ماراثون ونص ماراثون")
-    b.ov("bib", b.end("a") + 0.75, b.end("c2"), num="313", line="عدّاء مسافات طويلة")
+    b.ov("name", b.end("a") + 0.8, b.end("c2"), name="صادق الحجي", num="313", y=700, size=200)
     # «لكن تغيير جميل… إن الواحد يشارك في سباقات المضمار» over the track
     v0 = b.t
     b.seg("r1", "adults/adults_10.mp4", 2.0, 1.3, audio={"src": C4, "a_in": 35.15, **sp})
@@ -323,9 +352,8 @@ def r5():
     # «بس جميل جداً إن الواحد ينوّع في الرياضة»
     b.seg("c3", C4, 43.82, 3.65, audio=dict(sp), zoom=[1.3, 1.36], zy=0.25)
     b.ov("sub", b.start("c3") + 0.03, b.at("c3", 45.9), text="بس جميل جداً إن الواحد")
+    b.ov("name", b.start("c3") + 0.05, b.at("c3", 45.9), name="صادق الحجي", y=720, size=180)
     b.ov("big", b.at("c3", 45.95), b.end("c3") + 0.1, l1="", l2="ينوّع في الرياضة", hit=b.at("c3", 46.0), y=2400, s2=220)
-    # elder with the air horn (its own sound)
-    b.seg("h", "root/root_05.mp4", 0.35, 1.6, audio={"gain_db": -4})
     # reception: «قبل أن تجري في السباق، جهّز رقمك والتيشيرت، وتجري على طول»
     b.seg("rc", "root/reception.mov", 0.05, 5.0, audio={"speech": True, "gain_db": 1, "hp": 90})
     b.ov("sub", b.start("rc") + 0.05, b.at("rc", 1.98), text="قبل أن تجري في السباق،")
@@ -335,7 +363,7 @@ def r5():
     b.ov("end", b.at("rc", 4.45), 99, l1="نوّع رياضتك", l2="جرّب المضمار")
     b.fx("bank:impact_4", e0 + 0.5, -14)
     b.music(5, music_offset(5), gain=-5, env=[[0, -1], [b.start("c1") - 0.2, -1], [b.start("c1"), -10], [b.start("r4"), -1],
-                                             [b.start("c3"), -10], [b.start("h"), -6], [b.start("rc"), -11], [e0, 0]])
+                                             [b.start("c3"), -10], [b.start("rc"), -11], [e0, 0]])
     b.spec["drop"] = 0.0
     b.spec["prefer_entrance"] = 12.0   # start already at full energy for the hook
     return b
@@ -350,11 +378,11 @@ def r6():
     # HOOK: three 0.3 s flashes + «وتصير أقوى من الناس في العالم» on his face with jump-zooms
     b.seg("h1", "kids/kids_09.mp4", 2.0, 0.3)
     b.seg("h2", "kids/kids_11.mp4", 4.4, 0.3)
-    b.seg("h3", "crowd/crowd_01.mp4", 0.9, 0.3)
+    b.seg("h3", "kids/kids_05.mp4", 1.0, 0.3)
     b.ov("slam", 0.0, b.end("h3") + 0.05, text="ليش تسجّل بطلك الصغير؟", size=170, y=1000, from_=1.3)
     b.seg("h4", B1, 23.12, 1.23, audio=sp(), zoom=[1.45, 1.5], zy=0.3)
     b.seg("h5", B1, 24.35, 1.30, audio=sp(), zoom=[1.8, 1.9], zy=0.28)
-    b.ov("big", b.start("h4") + 0.05, b.end("h5"), l1="وتصير أقوى", l2="من الناس في العالم", hit=b.at("h5", 24.62),
+    b.ov("big", b.start("h4") + 0.05, b.end("h5"), l1="عشان تصير أقوى", l2="من الناس في العالم", hit=b.at("h5", 24.62),
          y=600, s1=170, s2=200)
     b.fx("riser", 0.0, -20, args={"len": 0.9, "top": 6000})
     b.fx("bank:pop_1", b.start("h4"), -16)
@@ -378,12 +406,67 @@ def r6():
     b.ov("end", e0 - 0.05, 99, l1="الصغار جرّبوا", l2="دور بطلك", cta="سجّل بطلك الصغير")
     b.fx("bank:impact_3", e0 + 0.6, -14)
     b.spec["drop"] = 0.0
-    b.spec["prefer_entrance"] = 12.0
+    b.spec["prefer_entrance"] = 19.5
     b.music(6, music_offset(6), gain=-4, env=[[0, 0], [hook_end - 0.1, 0], [hook_end + 0.2, -3], [e0, -3], [e0 + 0.3, 0]])
     return b
 
 
+# ----------------------------------------------------------------- R7 -----
+def r7():
+    """صادق الحجي #313 — a marathon man in a 1600 m race. His own words carry the story."""
+    b = B("r7", "REX_07_صادق_الحجي.mp4", "صادق الحجي")
+    C4 = "comments/comments_04.mp4"
+    sp = {"speech": True, "gain_db": 2, "hp": 90}
+    IV = dict(zoom=[1.3, 1.35], zy=0.25)
+    # HOOK (0-3.7): «بالنسبة لي ما هي المسافة اللي متعوّد عليها» -> flash of the 1st place
+    b.seg("h1", "adults/adults_07.mp4", 0.85, 0.9, audio={"src": C4, "a_in": 28.5, **sp})
+    b.ov("slam", 0.0, b.end("h1"), text="1600 متر", size=330, y=430, from_=2.2)
+    b.seg("h2", C4, 29.4, 1.84, audio=dict(sp), zoom=[1.4, 1.45], zy=0.25)
+    b.ov("sub", 0.03, b.end("h2"), text="بالنسبة لي ما هي المسافة اللي متعوّد عليها")
+    b.seg("h3", "winners/winners_20.mp4", 0.95, 1.0, speed=0.5)
+    b.ov("slam", b.start("h3"), b.end("h3"), text="وطلع الأول", size=300, y=2780, box=True, from_=1.9)
+    b.fx("bank:swish_1", 0.0, -16)
+    b.fx("boom", b.start("h3"), -12, args={"len": 1.3, "f0": 60})
+    # WHO: the walk-out, «أغلب شي ألعب مسافات طويلة… ماراثون ونص ماراثون»
+    b.seg("w1", "adults/adults_10.mp4", 0.0, 1.6, audio={"src": C4, "a_in": 31.24, **sp}, scale=1.35, cx=0.0)
+    b.ov("name", b.start("w1") + 0.1, b.end("w1"), name="صادق الحجي", num="313", y=980, x=-20, size=170)
+    b.seg("w2", "adults/adults_10.mp4", 18.2, 1.26, audio={"src": C4, "a_in": 31.24 + 1.6, **sp})
+    b.seg("w3", C4, 34.10, 1.1, audio=dict(sp), **IV)
+    b.ov("sub", b.start("w1") + 0.03, b.end("w2"), text="أغلب شي ألعب مسافات طويلة")
+    b.ov("sub", b.start("w3"), b.end("w3"), text="ماراثون ونص ماراثون")
+    # THE RACE, as he tells it
+    b.seg("v1", C4, 6.4, 3.54, audio=dict(sp), **IV)
+    b.ov("sub", b.start("v1") + 0.03, b.end("v1"), text="كانت فيه منافسة مع حسن")
+    b.seg("v2", "adults/adults_10.mp4", 35.0, 1.36, audio={"src": C4, "a_in": 12.94, **sp})
+    b.ov("sub", b.start("v2"), b.end("v2"), text="طلعنا بالبداية خفيف")
+    b.seg("v3", C4, 17.9, 1.5, audio=dict(sp), **IV)
+    b.seg("v4", "adults/adults_07.mp4", 0.2, 1.56, audio={"src": C4, "a_in": 19.4, **sp})
+    b.ov("sub", b.start("v3"), b.end("v4"), text="بعدين تقريباً مع ال200 متر تجاوزته")
+    b.ov("slam", b.at("v4", 0.9), b.end("v4"), text="تجاوزته", size=300, y=430, color="#B1D135", from_=2.0, out="zoom")
+    b.fx("bank:swish_6", b.start("v4"), -16)
+    b.seg("v5", C4, 21.2, 1.7, audio=dict(sp), **IV)
+    b.ov("sub", b.start("v5"), b.end("v5"), text="بس ما شاء الله عليه ظل معاي")
+    # THE PODIUM — the music opens up here
+    pod = b.t
+    b.seg("p1", "winners/winners_20.mp4", 0.0, 3.2, speed=0.5, zoom=[1.0, 1.08], zy=0.35)
+    b.ov("big", pod + 0.2, b.end("p1"), l1="من الماراثون", l2="لمنصة المضمار", hit=pod + 1.0, y=2700)
+    b.seg("p2", "winners/winners_25.mp4", 0.05, 1.9, speed=0.5, zoom=[1.0, 1.05], zy=0.3)
+    b.fx("bank:impact_4", pod + 1.0, -16)
+    # «بس جميل جداً إن الواحد ينوّع في الرياضة»
+    b.seg("c", C4, 43.88, 4.2, audio=dict(sp), **IV)
+    b.ov("sub", b.start("c") + 0.03, b.end("c"), text="بس جميل جداً إن الواحد ينوّع في الرياضة")
+    e0 = b.t
+    b.seg("z", "winners/winners_25.mp4", 2.4, 2.6, zoom=[1.0, 1.05])
+    b.ov("end", e0 - 0.05, 99, l1="جرّب مسافة", l2="ما جرّبتها", cta="سجّل الحين")
+    b.fx("bank:impact_2", e0 + 0.15, -14)
+    # piano builds: soft under the talk, opens on the podium (track section at 33.9 s lands on `pod`)
+    b.music(7, max(0.0, 33.9 - pod), gain=-3, env=[[0, -4], [b.start("w1"), -6], [pod - 0.6, -6], [pod, 0],
+                                                  [b.start("c"), -5], [e0, 0]], fade_out=1.5)
+    b.spec["drop"] = pod
+    return b
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["r1", "r2", "r3", "r4", "r5", "r6"]
+    which = sys.argv[1:] or ["r1", "r2", "r3", "r4", "r5", "r6", "r7"]
     for w in which:
         globals()[w]().write()

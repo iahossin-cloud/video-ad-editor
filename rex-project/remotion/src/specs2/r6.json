@@ -15,8 +15,8 @@
    "dur": 0.3
   },
   {
-   "src": "crowd/crowd_01.mp4",
-   "in": 0.9,
+   "src": "kids/kids_05.mp4",
+   "in": 1.0,
    "dur": 0.3
   },
   {
@@ -176,7 +176,7 @@
  "music": [
   {
    "file": "/tmp/claude-0/s/809004609554/scratchpad/rex2/src/music/r6.mp3",
-   "offset": 11.726,
+   "offset": 19.505,
    "at": 0,
    "gain_db": -4,
    "fade_in": 0.05,
@@ -219,7 +219,7 @@
    "type": "big",
    "a": 0.95,
    "b": 3.433,
-   "l1": "وتصير أقوى",
+   "l1": "عشان تصير أقوى",
    "l2": "من الناس في العالم",
    "hit": 2.403,
    "y": 600,
@@ -278,7 +278,7 @@
  ],
  "duck_db": -18,
  "drop": 0.0,
- "prefer_entrance": 12.0,
+ "prefer_entrance": 19.5,
  "total": 18.866666666666667,
  "voice_db": 5
 }

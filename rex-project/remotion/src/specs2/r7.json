@@ -1,0 +1,376 @@
+{
+ "id": "r7",
+ "title": "صادق الحجي",
+ "out_name": "REX_07_صادق_الحجي.mp4",
+ "grade": "eq=contrast=1.07:saturation=1.10:gamma=0.985,colorbalance=rs=0.012:bs=0.022:rh=0.022:bh=-0.012,vignette=angle=0.42",
+ "segments": [
+  {
+   "src": "adults/adults_07.mp4",
+   "in": 0.85,
+   "dur": 0.9,
+   "audio": {
+    "src": "comments/comments_04.mp4",
+    "a_in": 28.5,
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "comments/comments_04.mp4",
+   "in": 29.4,
+   "dur": 1.8333333333333333,
+   "zoom": [
+    1.4,
+    1.45
+   ],
+   "zy": 0.25,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "winners/winners_20.mp4",
+   "in": 0.95,
+   "dur": 1.0,
+   "speed": 0.5
+  },
+  {
+   "src": "adults/adults_10.mp4",
+   "in": 0.0,
+   "dur": 1.6,
+   "scale": 1.35,
+   "cx": 0.0,
+   "audio": {
+    "src": "comments/comments_04.mp4",
+    "a_in": 31.24,
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "adults/adults_10.mp4",
+   "in": 18.2,
+   "dur": 1.2666666666666666,
+   "audio": {
+    "src": "comments/comments_04.mp4",
+    "a_in": 32.839999999999996,
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "comments/comments_04.mp4",
+   "in": 34.1,
+   "dur": 1.1,
+   "zoom": [
+    1.3,
+    1.35
+   ],
+   "zy": 0.25,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "comments/comments_04.mp4",
+   "in": 6.4,
+   "dur": 3.533333333333333,
+   "zoom": [
+    1.3,
+    1.35
+   ],
+   "zy": 0.25,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "adults/adults_10.mp4",
+   "in": 35.0,
+   "dur": 1.3666666666666667,
+   "audio": {
+    "src": "comments/comments_04.mp4",
+    "a_in": 12.94,
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "comments/comments_04.mp4",
+   "in": 17.9,
+   "dur": 1.5,
+   "zoom": [
+    1.3,
+    1.35
+   ],
+   "zy": 0.25,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "adults/adults_07.mp4",
+   "in": 0.2,
+   "dur": 1.5666666666666667,
+   "audio": {
+    "src": "comments/comments_04.mp4",
+    "a_in": 19.4,
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "comments/comments_04.mp4",
+   "in": 21.2,
+   "dur": 1.7,
+   "zoom": [
+    1.3,
+    1.35
+   ],
+   "zy": 0.25,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "winners/winners_20.mp4",
+   "in": 0.0,
+   "dur": 3.2,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "zy": 0.35,
+   "speed": 0.5
+  },
+  {
+   "src": "winners/winners_25.mp4",
+   "in": 0.05,
+   "dur": 1.9,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "zy": 0.3,
+   "speed": 0.5
+  },
+  {
+   "src": "comments/comments_04.mp4",
+   "in": 43.88,
+   "dur": 4.2,
+   "zoom": [
+    1.3,
+    1.35
+   ],
+   "zy": 0.25,
+   "audio": {
+    "speech": true,
+    "gain_db": 2,
+    "hp": 90
+   }
+  },
+  {
+   "src": "winners/winners_25.mp4",
+   "in": 2.4,
+   "dur": 2.6,
+   "zoom": [
+    1.0,
+    1.05
+   ]
+  }
+ ],
+ "voice": [],
+ "sfx": [
+  {
+   "name": "bank:swish_1",
+   "t": 0.0,
+   "gain_db": -16
+  },
+  {
+   "name": "boom",
+   "t": 2.733,
+   "gain_db": -12,
+   "args": {
+    "len": 1.3,
+    "f0": 60
+   }
+  },
+  {
+   "name": "bank:swish_6",
+   "t": 14.1,
+   "gain_db": -16
+  },
+  {
+   "name": "bank:impact_4",
+   "t": 18.367,
+   "gain_db": -16
+  },
+  {
+   "name": "bank:impact_2",
+   "t": 26.817,
+   "gain_db": -14
+  }
+ ],
+ "music": [
+  {
+   "file": "/tmp/claude-0/s/809004609554/scratchpad/rex2/src/music/r7.mp3",
+   "offset": 16.53333333333333,
+   "at": 0,
+   "gain_db": -3,
+   "fade_in": 0.05,
+   "fade_out": 1.5,
+   "env": [
+    [
+     0,
+     -4
+    ],
+    [
+     3.7333333333333334,
+     -6
+    ],
+    [
+     16.766666666666666,
+     -6
+    ],
+    [
+     17.366666666666667,
+     0
+    ],
+    [
+     22.466666666666665,
+     -5
+    ],
+    [
+     26.666666666666668,
+     0
+    ]
+   ]
+  }
+ ],
+ "ov": [
+  {
+   "type": "slam",
+   "a": 0.0,
+   "b": 0.9,
+   "text": "1600 متر",
+   "size": 330,
+   "y": 430,
+   "from_": 2.2
+  },
+  {
+   "type": "sub",
+   "a": 0.03,
+   "b": 2.733,
+   "text": "بالنسبة لي ما هي المسافة اللي متعوّد عليها"
+  },
+  {
+   "type": "slam",
+   "a": 2.733,
+   "b": 3.733,
+   "text": "وطلع الأول",
+   "size": 300,
+   "y": 2780,
+   "box": true,
+   "from_": 1.9
+  },
+  {
+   "type": "name",
+   "a": 3.833,
+   "b": 5.333,
+   "name": "صادق الحجي",
+   "num": "313",
+   "y": 980,
+   "x": -20,
+   "size": 170
+  },
+  {
+   "type": "sub",
+   "a": 3.763,
+   "b": 6.6,
+   "text": "أغلب شي ألعب مسافات طويلة"
+  },
+  {
+   "type": "sub",
+   "a": 6.6,
+   "b": 7.7,
+   "text": "ماراثون ونص ماراثون"
+  },
+  {
+   "type": "sub",
+   "a": 7.73,
+   "b": 11.233,
+   "text": "كانت فيه منافسة مع حسن"
+  },
+  {
+   "type": "sub",
+   "a": 11.233,
+   "b": 12.6,
+   "text": "طلعنا بالبداية خفيف"
+  },
+  {
+   "type": "sub",
+   "a": 12.6,
+   "b": 15.667,
+   "text": "بعدين تقريباً مع ال200 متر تجاوزته"
+  },
+  {
+   "type": "slam",
+   "a": 14.8,
+   "b": 15.667,
+   "text": "تجاوزته",
+   "size": 300,
+   "y": 430,
+   "color": "#B1D135",
+   "from_": 2.0,
+   "out": "zoom"
+  },
+  {
+   "type": "sub",
+   "a": 15.667,
+   "b": 17.367,
+   "text": "بس ما شاء الله عليه ظل معاي"
+  },
+  {
+   "type": "big",
+   "a": 17.567,
+   "b": 20.567,
+   "l1": "من الماراثون",
+   "l2": "لمنصة المضمار",
+   "hit": 18.366666666666667,
+   "y": 2700
+  },
+  {
+   "type": "sub",
+   "a": 22.497,
+   "b": 26.667,
+   "text": "بس جميل جداً إن الواحد ينوّع في الرياضة"
+  },
+  {
+   "type": "end",
+   "a": 26.617,
+   "b": 99,
+   "l1": "جرّب مسافة",
+   "l2": "ما جرّبتها",
+   "cta": "سجّل الحين"
+  }
+ ],
+ "duck_db": -18,
+ "drop": 17.366666666666667,
+ "total": 29.266666666666666,
+ "voice_db": 5
+}

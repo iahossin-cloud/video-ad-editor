@@ -70,7 +70,9 @@ def seg_filter(spec, s, n):
     else:
         rng = "in_range=full:out_range=tv"
     f.append(f"setpts=(PTS-STARTPTS)/{speed}")
-    f.append(f"fps={FPS}")
+    interp = s.get("interp")          # motion-interpolated slow-mo for 30 fps sources
+    if not interp:
+        f.append(f"fps={FPS}")
     sw, sh = probe_size(os.path.join(SRC, s["src"]))
     # fill 2160x3840 (cover), honouring optional static crop centre
     sc = max(W / sw, H / sh) * s.get("scale", 1.0)
@@ -79,6 +81,8 @@ def seg_filter(spec, s, n):
     f.append(f"scale={tw}:{th}:flags=lanczos:{rng}")
     if (tw, th) != (W, H):
         f.append(f"crop={W}:{H}:{int((tw - W) * cx)}:{int((th - H) * cy)}")
+    if interp:
+        f.append(f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
     z = s.get("zoom") if not s.get("zoom_all") else None
     if z:
         z0, z1 = z
