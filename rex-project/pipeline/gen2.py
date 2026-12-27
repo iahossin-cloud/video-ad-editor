@@ -371,7 +371,7 @@ def r5():
     b.ov("name", b.start("c3") + 0.05, b.at("c3", 45.9), name="صادق الحجي", y=720, size=180)
     b.ov("big", b.at("c3", 45.95), b.end("c3") + 0.1, l1="", l2="ينوّع في الرياضة", hit=b.at("c3", 46.0), y=2400, s2=220)
     # reception: «قبل أن تجري في السباق، جهّز رقمك والتيشيرت، وتجري على طول»
-    b.seg("rc", "root/reception.mov", 0.05, 4.45, audio={"speech": True, "gain_db": 1, "hp": 90})
+    b.seg("rc", "root/reception.mov", 0.05, 5.43, audio={"speech": True, "gain_db": 1, "hp": 90})
     b.ov("sub", b.start("rc") + 0.05, b.at("rc", 1.98), text="قبل أن تجري في السباق،")
     b.ov("sub", b.at("rc", 2.0), b.end("rc"), text="جهّز رقمك والتيشيرت، وتجري على طول")
     e0 = b.t
